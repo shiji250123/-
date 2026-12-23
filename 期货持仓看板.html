@@ -216,7 +216,7 @@ function render(){
   $('sparkRange').textContent='折线显示'+(mode==='delta'?'日增减':'手数')+' · '+span[0]+' 至 '+span.at(-1)+' · 缺数据就断线';
   $('kpis').innerHTML=[['long','前 20 多单'],['short','前 20 空单'],['net','榜单净仓'],['volume','前 20 成交']].map(([key,label])=>
     '<div class="kpi"><small>'+label+'</small><strong class="'+key+'">'+(key==='net'?sign(t[key]):fmt(t[key]))+(t[key]==null?'':' 手')+
-    '</strong><small>'+(t.moves[key]==null?'日增减未完整披露':'披露的日增减 '+sign(t.moves[key])+' 手')+'</small>'+spark(series,[key])+'</div>').join('');
+    '</strong><small>'+(t.moves[key]==null?'日增减未完整披露':'披露的日增减 '+changeNumber(t.moves[key])+' 手')+'</small>'+spark(series,[key])+'</div>').join('');
   $('brief').textContent=t.ratio==null?'该日未取得完整多空榜。未披露的手数保持空白。':
     (t.ratio<1?'空单榜手数更多。':t.ratio>1?'多单榜手数更多。':'多空榜手数相同。')+' 多空手数比 '+t.ratio.toFixed(2)+'（多单 ÷ 空单）。';
   $('kind').innerHTML=[['compare',['多空对照']],...Object.entries(meta)].map(([key,[label]])=>'<button data-kind="'+key+'" aria-pressed="'+(kind===key)+'">'+label+'</button>').join('');
@@ -265,7 +265,7 @@ function showComparison(day){
   const scale=axisScale(values.length?values:[0,1],{zero:true,intervals:4});
   const span=summaryWindow();
   $('barKey').textContent=difference?'横轴是空单和多单，纵轴是日增减手数。零线上方增加、下方减少。':'横轴是空单和多单，纵轴是持仓手数。所有席位共用刻度，虚框表示未上榜。';
-  const label=row=>row?.[field]==null?(row?'未披露':'未上榜'):(difference?sign(row[field]):fmt(row[field]));
+  const label=row=>row?.[field]==null?(row?'未披露':'未上榜'):(difference?changeNumber(row[field]):fmt(row[field]));
   $('bars').innerHTML=names.length?'<div class="v-legend"><span class="short">■ 空单</span><span class="long">■ 多单</span><span class="quiet">单位：手</span></div><div class="v-seats">'+names.map(name=>{
     const short=maps[0].get(name),long=maps[1].get(name);
     return '<button class="v-card'+(difference?' delta':'')+'" data-seat="'+esc(name)+'" aria-label="'+esc(name)+'，查看多空明细">'+
@@ -291,7 +291,7 @@ function showBars(day){
     const w=value==null?0:Math.abs(value)/max*(signed?50:100);
     const start=signed?(value<0?50-w:50):0;
     const fill=signed?(value<0?'#66a2ca':'#db795e'):color;
-    return '<button class="bar-row" data-seat="'+esc(name)+'"><span class="row-title"><b>'+esc(name)+'</b><span>'+(value==null?'未披露':(signed?sign(value):fmt(value))+' 手')+'</span></span><div class="track rank-gridlines '+(signed?'is-signed':'')+'"><i style="width:'+w+'%;left:'+start+'%;background:'+fill+'"></i></div></button>';
+    return '<button class="bar-row" data-seat="'+esc(name)+'"><span class="row-title"><b>'+esc(name)+'</b><span>'+(value==null?'未披露':(mode==='delta'?changeNumber(value):signed?sign(value):fmt(value))+' 手')+'</span></span><div class="track rank-gridlines '+(signed?'is-signed':'')+'"><i style="width:'+w+'%;left:'+start+'%;background:'+fill+'"></i></div></button>';
   }).join(''):'<p class="gap">该日没有这张榜单。历史成交缺失时保持空白。</p>';
 }
 function pieParts(day,rows,view){
