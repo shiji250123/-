@@ -1,101 +1,108 @@
-"""Render standalone SVG block materials and embed them in the dashboard stylesheet.
+"""Generate standalone 3D bar chart styles and embed them in the dashboard.
 
 Usage: python build_block_materials.py RB2705席位回放.html
 """
 from pathlib import Path
 import argparse
 import re
-from urllib.parse import quote
 
 
 PALETTES = {
     "short": {
-        "base": ("#d9ecfa", "#8ebddd", "#6498c0", "#eaf7ff", "#b7dcf4"),
-        "gain": ("#7cbbec", "#3982ba", "#286494", "#a7dafa", "#65a9dd"),
+        "base": ("#9ec8e8", "#6ba4d0", "#4b82ae", "#c7e2f5"),
+        "gain": ("#4c96d2", "#266ea8", "#1c5482", "#7cb6e6"),
     },
     "long": {
-        "base": ("#ffeadb", "#e9af89", "#c8835d", "#fff3e8", "#f3c8a6"),
-        "gain": ("#ffc29b", "#d67f51", "#a75030", "#ffd9bd", "#f6a879"),
+        "base": ("#f3c3a0", "#dc976d", "#bc734a", "#fce0cb"),
+        "gain": ("#e58f5e", "#c35d32", "#964322", "#f6b58f"),
     },
 }
 START = "/* BEGIN GENERATED BLOCK MATERIALS */"
 END = "/* END GENERATED BLOCK MATERIALS */"
 
 
-def data_url(view_box, body):
-    svg = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{view_box}">{body}</svg>'
-    return f'url("data:image/svg+xml,{quote(svg, safe="")}")'
-
-
-def face(palette):
-    light, front, side, _, _ = palette
-    return data_url("0 0 36 12", f"""
-      <defs><linearGradient id="front" x2="0" y2="1" gradientUnits="objectBoundingBox">
-        <stop stop-color="{light}"/><stop offset="1" stop-color="{front}"/>
-      </linearGradient></defs>
-      <path fill="url(#front)" d="M0 0H27V12H0Z"/>
-      <path fill="{side}" d="M27 0H36V12H27Z"/>
-      <path fill="none" stroke="#fff" stroke-opacity=".65" d="M.5 11.5V.5H26.5"/>
-      <path fill="none" stroke="#25435b" stroke-opacity=".3" d="M0 11.5H27L36 8"/>
-      <path fill="none" stroke="#fff" stroke-opacity=".23" d="M27 10.5L36 7"/>
-    """)
-
-
-def cap(palette):
-    light, front, side, top, stud = palette
-    return data_url("0 0 36 13", f"""
-      <path d="M0 11L9 5H36L27 11V13H0Z" fill="{front}"/>
-      <path d="M27 11L36 5V7L27 13Z" fill="{side}"/>
-      <path d="M0 11L9 5H36L27 11Z" fill="{top}" stroke="{front}" stroke-width=".55"/>
-      <ellipse cx="13" cy="7.3" rx="4" ry="1.9" fill="{side}"/>
-      <ellipse cx="24" cy="7.3" rx="4" ry="1.9" fill="{side}"/>
-      <ellipse cx="13" cy="6.3" rx="4" ry="1.9" fill="{stud}" stroke="{light}" stroke-width=".55"/>
-      <ellipse cx="24" cy="6.3" rx="4" ry="1.9" fill="{stud}" stroke="{light}" stroke-width=".55"/>
-    """)
-
-
 def stylesheet():
     lines = [START]
     for side, tones in PALETTES.items():
         lines.append(f".tower.{side}{{")
-        for tone, colors in tones.items():
+        for tone, (front_top, front_bottom, side_face, top_face) in tones.items():
             lines.extend((
-                f"  --brick-{tone}-face:{face(colors)};",
-                f"  --brick-{tone}-cap:{cap(colors)};",
+                f"  --bar-{tone}-front-top:{front_top};",
+                f"  --bar-{tone}-front-bottom:{front_bottom};",
+                f"  --bar-{tone}-side:{side_face};",
+                f"  --bar-{tone}-top:{top_face};",
             ))
         lines.append("}")
     lines.append("""
+/* Exact 0% / 25% / 50% / 75% / 100% horizontal reference lines aligned to the front face. */
 .towerbox {
-  background:repeating-linear-gradient(to top,transparent 0 19px,#ecf1f6 19px 20px);
-  border-bottom-color:#b7c8d6;
+  background:
+    linear-gradient(to top,transparent calc(50% - 1px),#cfdae5 calc(50% - 1px),#cfdae5 50%,transparent 50%),
+    linear-gradient(to top,transparent calc(25% - 1px),#e6edf3 calc(25% - 1px),#e6edf3 25%,transparent 25%),
+    linear-gradient(to top,transparent calc(75% - 1px),#e6edf3 calc(75% - 1px),#e6edf3 75%,transparent 75%),
+    linear-gradient(to top,transparent calc(100% - 1px),#e6edf3 calc(100% - 1px),#e6edf3 100%,transparent 100%);
+  border-bottom:1.5px solid #9db1c3;
+  margin-top:10px;
 }
 .tower .stock,.tower.add .delta {
+  left:0;
+  right:5px;
   border:0;
   border-radius:0;
-  background:var(--brick-base-face) left bottom / 100% 12px repeat-y;
-  box-shadow:2px 1px 4px #24496224;
+  background:linear-gradient(to bottom,var(--bar-base-front-top),var(--bar-base-front-bottom));
+  box-shadow:inset 1px 0 0 #ffffff40,inset 0 1px 0 #ffffff70;
 }
+/* 3D orthographic top face: exact dx=5px, dy=4px (tan 51.34° = 1.25). */
 .tower .stock::before,.tower.add .delta::before {
   content:"";
   position:absolute;
-  width:100%;
-  height:10px;
   left:0;
-  top:-9px;
-  background:var(--brick-base-cap) bottom / 100% 100% no-repeat;
+  right:0;
+  bottom:100%;
+  height:4px;
+  background:var(--bar-base-top);
+  transform-origin:left bottom;
+  transform:skewX(-51.34deg);
+  box-shadow:inset 0 1px 0 #ffffff80;
 }
-.tower.add .stock::before,.tower:not(.has-stock):not(.overview-tower) .stock::before {display:none}
+/* 3D orthographic right side face: exact dx=5px, dy=4px (tan 38.66° = 0.80). */
+.tower .stock::after,.tower.add .delta::after {
+  content:"";
+  position:absolute;
+  top:0;
+  bottom:0;
+  left:100%;
+  width:5px;
+  background:linear-gradient(to bottom,color-mix(in srgb,var(--bar-base-side) 88%,white),var(--bar-base-side));
+  transform-origin:left bottom;
+  transform:skewY(-38.66deg);
+}
+.tower.add .stock::before,
+.tower:not(.has-stock):not(.overview-tower) .stock::before,
+.tower:not(.has-stock):not(.overview-tower) .stock::after {display:none}
 .tower:not(.has-stock):not(.overview-tower) .stock {box-shadow:none}
 .tower.add .delta {
-  background-image:var(--brick-gain-face);
+  background:linear-gradient(to bottom,var(--bar-gain-front-top),var(--bar-gain-front-bottom));
+  min-height:1px;
+  box-shadow:inset 1px 0 0 #ffffff38,inset 0 1px 0 #ffffff85;
 }
 .tower.add .delta::before {
-  background-image:var(--brick-gain-cap);
+  background:var(--bar-gain-top);
+}
+.tower.add .delta::after {
+  background:linear-gradient(to bottom,color-mix(in srgb,var(--bar-gain-side) 88%,white),var(--bar-gain-side));
 }
 .tower.cut .delta {
-  background:repeating-linear-gradient(135deg,#ffffff80 0 3px,color-mix(in srgb,var(--strong) 31%,transparent) 3px 5px);
+  left:0;
+  right:5px;
+  min-height:0;
+  border:1px dashed color-mix(in srgb,var(--strong) 72%,transparent);
+  border-radius:0;
+  background:repeating-linear-gradient(135deg,#ffffff8c 0 3px,color-mix(in srgb,var(--strong) 22%,transparent) 3px 5px);
   box-shadow:none;
 }
+.tower.cut .delta::before,.tower.cut .delta::after {display:none}
+.tower.is-missing .unknown {right:5px;border-radius:0}
 .seat {
   background:linear-gradient(#fff,#f8fbfd);
 }

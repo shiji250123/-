@@ -21,7 +21,7 @@ if LOCAL_DEPENDENCIES.is_dir():
     sys.path.insert(0, str(LOCAL_DEPENDENCIES))
 
 
-@lru_cache(maxsize=60)
+@lru_cache(maxsize=320)
 def ranking(day):
     request = urllib.request.Request(
         f"{UPSTREAM}pm{day}.dat",
@@ -84,7 +84,7 @@ def worker(exchange, contract, day):
     sys.stdout.buffer.write(json.dumps({"exchange": exchange, "o_cursor": rows}).encode())
 
 
-@lru_cache(maxsize=60)
+@lru_cache(maxsize=320)
 def other_ranking(exchange, contract, day):
     if importlib.util.find_spec("akshare") is None:
         raise ModuleNotFoundError("AKShare not installed")

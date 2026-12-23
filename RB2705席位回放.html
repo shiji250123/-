@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>螺纹钢席位积木场 · RB2705</title>
+<title>螺纹钢席位持仓图 · RB2705</title>
 <style>
 :root{color-scheme:light;--page:#f5f7f9;--white:#fff;--ink:#19283c;--muted:#546679;--line:#dfe7ee;--blue:#2b79b9;--orange:#b8542c;--soft-blue:#d7eaf7;--soft-orange:#f8e1d5}
 *{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--ink);font:14px/1.55 "Microsoft YaHei UI","PingFang SC",system-ui,sans-serif}main{max-width:1392px;margin:auto;padding:22px 28px 36px}h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.17}h1{font-size:clamp(24px,3.1vw,38px);letter-spacing:-.04em}h2{font-size:22px}h3{font-size:17px}button,input{font:inherit}button,summary{cursor:pointer}button:focus-visible,summary:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #4185be;outline-offset:3px}button:disabled{cursor:default;opacity:.4}a{color:#185c91}.sr-only{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
@@ -16,7 +16,7 @@ dialog{width:min(850px,calc(100% - 24px));max-height:calc(100% - 24px);padding:0
 .kpi-head h2{font-size:18px}.model-overview{display:grid;grid-template-columns:1.15fr repeat(3,1fr) .96fr;gap:8px}
 .model-card{border:1px solid #e0e8ef;border-radius:11px;padding:8px 10px 9px;text-align:left;min-width:0;background:#fafcfe;color:var(--ink)}
 .model-card:hover{background:#f0f6fb;border-color:#90aeca}.model-card strong{font-size:12px;display:block;white-space:normal}
-.overview-skyline{height:49px;display:flex;justify-content:center;align-items:flex-end;gap:19px;border-bottom:1px solid #ccd9e4;margin:7px auto 3px;background:repeating-linear-gradient(to top,transparent 0 15px,#edf2f6 15px 16px)}
+.overview-skyline{height:49px;display:flex;justify-content:center;align-items:flex-end;gap:19px;border-bottom:1.5px solid #9db1c3;margin:10px auto 3px;background:linear-gradient(to top,transparent calc(50% - 1px),#cfdae5 calc(50% - 1px),#cfdae5 50%,transparent 50%),linear-gradient(to top,transparent calc(100% - 1px),#e6edf3 calc(100% - 1px),#e6edf3 100%,transparent 100%)}
 .overview-skyline .overview-tower{width:29px}.overview-sides{display:flex;justify-content:space-around;gap:2px;font-size:10px;white-space:nowrap}.blue-text{color:#215b89}.orange-text{color:#9a4726}
 .overview-missing,.model-unavailable,.model-caption{font-size:11px;color:var(--muted)}.model-unavailable{min-height:65px;display:grid;place-items:center}
 .net-track{position:relative;display:block;height:13px;background:linear-gradient(90deg,#d5e8f8 0%,#edf4fa 49%,#faeee7 51%,#f7dfd0 100%);border-radius:4px;margin:8px 2px 3px}
@@ -34,64 +34,110 @@ dialog{width:min(850px,calc(100% - 24px));max-height:calc(100% - 24px);padding:0
 
 /* BEGIN GENERATED BLOCK MATERIALS */
 .tower.short{
-  --brick-base-face:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2036%2012%22%3E%0A%20%20%20%20%20%20%3Cdefs%3E%3ClinearGradient%20id%3D%22front%22%20x2%3D%220%22%20y2%3D%221%22%20gradientUnits%3D%22objectBoundingBox%22%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20stop-color%3D%22%23d9ecfa%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%238ebddd%22%2F%3E%0A%20%20%20%20%20%20%3C%2FlinearGradient%3E%3C%2Fdefs%3E%0A%20%20%20%20%20%20%3Cpath%20fill%3D%22url%28%23front%29%22%20d%3D%22M0%200H27V12H0Z%22%2F%3E%0A%20%20%20%20%20%20%3Cpath%20fill%3D%22%236498c0%22%20d%3D%22M27%200H36V12H27Z%22%2F%3E%0A%20%20%20%20%20%20%3Cpath%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.65%22%20d%3D%22M.5%2011.5V.5H26.5%22%2F%3E%0A%20%20%20%20%20%20%3Cpath%20fill%3D%22none%22%20stroke%3D%22%2325435b%22%20stroke-opacity%3D%22.3%22%20d%3D%22M0%2011.5H27L36%208%22%2F%3E%0A%20%20%20%20%20%20%3Cpath%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.23%22%20d%3D%22M27%2010.5L36%207%22%2F%3E%0A%20%20%20%20%3C%2Fsvg%3E");
-  --brick-base-cap:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2036%2013%22%3E%0A%20%20%20%20%20%20%3Cpath%20d%3D%22M0%2011L9%205H36L27%2011V13H0Z%22%20fill%3D%22%238ebddd%22%2F%3E%0A%20%20%20%20%20%20%3Cpath%20d%3D%22M27%2011L36%205V7L27%2013Z%22%20fill%3D%22%236498c0%22%2F%3E%0A%20%20%20%20%20%20%3Cpath%20d%3D%22M0%2011L9%205H36L27%2011Z%22%20fill%3D%22%23eaf7ff%22%20stroke%3D%22%238ebddd%22%20stroke-width%3D%22.55%22%2F%3E%0A%20%20%20%20%20%20%3Cellipse%20cx%3D%2213%22%20cy%3D%227.3%22%20rx%3D%224%22%20ry%3D%221.9%22%20fill%3D%22%236498c0%22%2F%3E%0A%20%20%20%20%20%20%3Cellipse%20cx%3D%2224%22%20cy%3D%227.3%22%20rx%3D%224%22%20ry%3D%221.9%22%20fill%3D%22%236498c0%22%2F%3E%0A%20%20%20%20%20%20%3Cellipse%20cx%3D%2213%22%20cy%3D%226.3%22%20rx%3D%224%22%20ry%3D%221.9%22%20fill%3D%22%23b7dcf4%22%20stroke%3D%22%23d9ecfa%22%20stroke-width%3D%22.55%22%2F%3E%0A%20%20%20%20%20%20%3Cellipse%20cx%3D%2224%22%20cy%3D%226.3%22%20rx%3D%224%22%20ry%3D%221.9%22%20fill%3D%22%23b7dcf4%22%20stroke%3D%22%23d9ecfa%22%20stroke-width%3D%22.55%22%2F%3E%0A%20%20%20%20%3C%2Fsvg%3E");
-  --brick-gain-face:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2036%2012%22%3E%0A%20%20%20%20%20%20%3Cdefs%3E%3ClinearGradient%20id%3D%22front%22%20x2%3D%220%22%20y2%3D%221%22%20gradientUnits%3D%22objectBoundingBox%22%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20stop-color%3D%22%237cbbec%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%233982ba%22%2F%3E%0A%20%20%20%20%20%20%3C%2FlinearGradient%3E%3C%2Fdefs%3E%0A%20%20%20%20%20%20%3Cpath%20fill%3D%22url%28%23front%29%22%20d%3D%22M0%200H27V12H0Z%22%2F%3E%0A%20%20%20%20%20%20%3Cpath%20fill%3D%22%23286494%22%20d%3D%22M27%200H36V12H27Z%22%2F%3E%0A%20%20%20%20%20%20%3Cpath%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.65%22%20d%3D%22M.5%2011.5V.5H26.5%22%2F%3E%0A%20%20%20%20%20%20%3Cpath%20fill%3D%22none%22%20stroke%3D%22%2325435b%22%20stroke-opacity%3D%22.3%22%20d%3D%22M0%2011.5H27L36%208%22%2F%3E%0A%20%20%20%20%20%20%3Cpath%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.23%22%20d%3D%22M27%2010.5L36%207%22%2F%3E%0A%20%20%20%20%3C%2Fsvg%3E");
-  --brick-gain-cap:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2036%2013%22%3E%0A%20%20%20%20%20%20%3Cpath%20d%3D%22M0%2011L9%205H36L27%2011V13H0Z%22%20fill%3D%22%233982ba%22%2F%3E%0A%20%20%20%20%20%20%3Cpath%20d%3D%22M27%2011L36%205V7L27%2013Z%22%20fill%3D%22%23286494%22%2F%3E%0A%20%20%20%20%20%20%3Cpath%20d%3D%22M0%2011L9%205H36L27%2011Z%22%20fill%3D%22%23a7dafa%22%20stroke%3D%22%233982ba%22%20stroke-width%3D%22.55%22%2F%3E%0A%20%20%20%20%20%20%3Cellipse%20cx%3D%2213%22%20cy%3D%227.3%22%20rx%3D%224%22%20ry%3D%221.9%22%20fill%3D%22%23286494%22%2F%3E%0A%20%20%20%20%20%20%3Cellipse%20cx%3D%2224%22%20cy%3D%227.3%22%20rx%3D%224%22%20ry%3D%221.9%22%20fill%3D%22%23286494%22%2F%3E%0A%20%20%20%20%20%20%3Cellipse%20cx%3D%2213%22%20cy%3D%226.3%22%20rx%3D%224%22%20ry%3D%221.9%22%20fill%3D%22%2365a9dd%22%20stroke%3D%22%237cbbec%22%20stroke-width%3D%22.55%22%2F%3E%0A%20%20%20%20%20%20%3Cellipse%20cx%3D%2224%22%20cy%3D%226.3%22%20rx%3D%224%22%20ry%3D%221.9%22%20fill%3D%22%2365a9dd%22%20stroke%3D%22%237cbbec%22%20stroke-width%3D%22.55%22%2F%3E%0A%20%20%20%20%3C%2Fsvg%3E");
+  --bar-base-front-top:#9ec8e8;
+  --bar-base-front-bottom:#6ba4d0;
+  --bar-base-side:#4b82ae;
+  --bar-base-top:#c7e2f5;
+  --bar-gain-front-top:#4c96d2;
+  --bar-gain-front-bottom:#266ea8;
+  --bar-gain-side:#1c5482;
+  --bar-gain-top:#7cb6e6;
 }
 .tower.long{
-  --brick-base-face:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2036%2012%22%3E%0A%20%20%20%20%20%20%3Cdefs%3E%3ClinearGradient%20id%3D%22front%22%20x2%3D%220%22%20y2%3D%221%22%20gradientUnits%3D%22objectBoundingBox%22%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20stop-color%3D%22%23ffeadb%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23e9af89%22%2F%3E%0A%20%20%20%20%20%20%3C%2FlinearGradient%3E%3C%2Fdefs%3E%0A%20%20%20%20%20%20%3Cpath%20fill%3D%22url%28%23front%29%22%20d%3D%22M0%200H27V12H0Z%22%2F%3E%0A%20%20%20%20%20%20%3Cpath%20fill%3D%22%23c8835d%22%20d%3D%22M27%200H36V12H27Z%22%2F%3E%0A%20%20%20%20%20%20%3Cpath%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.65%22%20d%3D%22M.5%2011.5V.5H26.5%22%2F%3E%0A%20%20%20%20%20%20%3Cpath%20fill%3D%22none%22%20stroke%3D%22%2325435b%22%20stroke-opacity%3D%22.3%22%20d%3D%22M0%2011.5H27L36%208%22%2F%3E%0A%20%20%20%20%20%20%3Cpath%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.23%22%20d%3D%22M27%2010.5L36%207%22%2F%3E%0A%20%20%20%20%3C%2Fsvg%3E");
-  --brick-base-cap:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2036%2013%22%3E%0A%20%20%20%20%20%20%3Cpath%20d%3D%22M0%2011L9%205H36L27%2011V13H0Z%22%20fill%3D%22%23e9af89%22%2F%3E%0A%20%20%20%20%20%20%3Cpath%20d%3D%22M27%2011L36%205V7L27%2013Z%22%20fill%3D%22%23c8835d%22%2F%3E%0A%20%20%20%20%20%20%3Cpath%20d%3D%22M0%2011L9%205H36L27%2011Z%22%20fill%3D%22%23fff3e8%22%20stroke%3D%22%23e9af89%22%20stroke-width%3D%22.55%22%2F%3E%0A%20%20%20%20%20%20%3Cellipse%20cx%3D%2213%22%20cy%3D%227.3%22%20rx%3D%224%22%20ry%3D%221.9%22%20fill%3D%22%23c8835d%22%2F%3E%0A%20%20%20%20%20%20%3Cellipse%20cx%3D%2224%22%20cy%3D%227.3%22%20rx%3D%224%22%20ry%3D%221.9%22%20fill%3D%22%23c8835d%22%2F%3E%0A%20%20%20%20%20%20%3Cellipse%20cx%3D%2213%22%20cy%3D%226.3%22%20rx%3D%224%22%20ry%3D%221.9%22%20fill%3D%22%23f3c8a6%22%20stroke%3D%22%23ffeadb%22%20stroke-width%3D%22.55%22%2F%3E%0A%20%20%20%20%20%20%3Cellipse%20cx%3D%2224%22%20cy%3D%226.3%22%20rx%3D%224%22%20ry%3D%221.9%22%20fill%3D%22%23f3c8a6%22%20stroke%3D%22%23ffeadb%22%20stroke-width%3D%22.55%22%2F%3E%0A%20%20%20%20%3C%2Fsvg%3E");
-  --brick-gain-face:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2036%2012%22%3E%0A%20%20%20%20%20%20%3Cdefs%3E%3ClinearGradient%20id%3D%22front%22%20x2%3D%220%22%20y2%3D%221%22%20gradientUnits%3D%22objectBoundingBox%22%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20stop-color%3D%22%23ffc29b%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23d67f51%22%2F%3E%0A%20%20%20%20%20%20%3C%2FlinearGradient%3E%3C%2Fdefs%3E%0A%20%20%20%20%20%20%3Cpath%20fill%3D%22url%28%23front%29%22%20d%3D%22M0%200H27V12H0Z%22%2F%3E%0A%20%20%20%20%20%20%3Cpath%20fill%3D%22%23a75030%22%20d%3D%22M27%200H36V12H27Z%22%2F%3E%0A%20%20%20%20%20%20%3Cpath%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.65%22%20d%3D%22M.5%2011.5V.5H26.5%22%2F%3E%0A%20%20%20%20%20%20%3Cpath%20fill%3D%22none%22%20stroke%3D%22%2325435b%22%20stroke-opacity%3D%22.3%22%20d%3D%22M0%2011.5H27L36%208%22%2F%3E%0A%20%20%20%20%20%20%3Cpath%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.23%22%20d%3D%22M27%2010.5L36%207%22%2F%3E%0A%20%20%20%20%3C%2Fsvg%3E");
-  --brick-gain-cap:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2036%2013%22%3E%0A%20%20%20%20%20%20%3Cpath%20d%3D%22M0%2011L9%205H36L27%2011V13H0Z%22%20fill%3D%22%23d67f51%22%2F%3E%0A%20%20%20%20%20%20%3Cpath%20d%3D%22M27%2011L36%205V7L27%2013Z%22%20fill%3D%22%23a75030%22%2F%3E%0A%20%20%20%20%20%20%3Cpath%20d%3D%22M0%2011L9%205H36L27%2011Z%22%20fill%3D%22%23ffd9bd%22%20stroke%3D%22%23d67f51%22%20stroke-width%3D%22.55%22%2F%3E%0A%20%20%20%20%20%20%3Cellipse%20cx%3D%2213%22%20cy%3D%227.3%22%20rx%3D%224%22%20ry%3D%221.9%22%20fill%3D%22%23a75030%22%2F%3E%0A%20%20%20%20%20%20%3Cellipse%20cx%3D%2224%22%20cy%3D%227.3%22%20rx%3D%224%22%20ry%3D%221.9%22%20fill%3D%22%23a75030%22%2F%3E%0A%20%20%20%20%20%20%3Cellipse%20cx%3D%2213%22%20cy%3D%226.3%22%20rx%3D%224%22%20ry%3D%221.9%22%20fill%3D%22%23f6a879%22%20stroke%3D%22%23ffc29b%22%20stroke-width%3D%22.55%22%2F%3E%0A%20%20%20%20%20%20%3Cellipse%20cx%3D%2224%22%20cy%3D%226.3%22%20rx%3D%224%22%20ry%3D%221.9%22%20fill%3D%22%23f6a879%22%20stroke%3D%22%23ffc29b%22%20stroke-width%3D%22.55%22%2F%3E%0A%20%20%20%20%3C%2Fsvg%3E");
+  --bar-base-front-top:#f3c3a0;
+  --bar-base-front-bottom:#dc976d;
+  --bar-base-side:#bc734a;
+  --bar-base-top:#fce0cb;
+  --bar-gain-front-top:#e58f5e;
+  --bar-gain-front-bottom:#c35d32;
+  --bar-gain-side:#964322;
+  --bar-gain-top:#f6b58f;
 }
+/* Exact 0% / 25% / 50% / 75% / 100% horizontal reference lines aligned to the front face. */
 .towerbox {
-  background:repeating-linear-gradient(to top,transparent 0 19px,#ecf1f6 19px 20px);
-  border-bottom-color:#b7c8d6;
+  background:
+    linear-gradient(to top,transparent calc(50% - 1px),#cfdae5 calc(50% - 1px),#cfdae5 50%,transparent 50%),
+    linear-gradient(to top,transparent calc(25% - 1px),#e6edf3 calc(25% - 1px),#e6edf3 25%,transparent 25%),
+    linear-gradient(to top,transparent calc(75% - 1px),#e6edf3 calc(75% - 1px),#e6edf3 75%,transparent 75%),
+    linear-gradient(to top,transparent calc(100% - 1px),#e6edf3 calc(100% - 1px),#e6edf3 100%,transparent 100%);
+  border-bottom:1.5px solid #9db1c3;
+  margin-top:10px;
 }
 .tower .stock,.tower.add .delta {
+  left:0;
+  right:5px;
   border:0;
   border-radius:0;
-  background:var(--brick-base-face) left bottom / 100% 12px repeat-y;
-  box-shadow:2px 1px 4px #24496224;
+  background:linear-gradient(to bottom,var(--bar-base-front-top),var(--bar-base-front-bottom));
+  box-shadow:inset 1px 0 0 #ffffff40,inset 0 1px 0 #ffffff70;
 }
+/* 3D orthographic top face: exact dx=5px, dy=4px (tan 51.34° = 1.25). */
 .tower .stock::before,.tower.add .delta::before {
   content:"";
   position:absolute;
-  width:100%;
-  height:10px;
   left:0;
-  top:-9px;
-  background:var(--brick-base-cap) bottom / 100% 100% no-repeat;
+  right:0;
+  bottom:100%;
+  height:4px;
+  background:var(--bar-base-top);
+  transform-origin:left bottom;
+  transform:skewX(-51.34deg);
+  box-shadow:inset 0 1px 0 #ffffff80;
 }
-.tower.add .stock::before,.tower:not(.has-stock):not(.overview-tower) .stock::before {display:none}
+/* 3D orthographic right side face: exact dx=5px, dy=4px (tan 38.66° = 0.80). */
+.tower .stock::after,.tower.add .delta::after {
+  content:"";
+  position:absolute;
+  top:0;
+  bottom:0;
+  left:100%;
+  width:5px;
+  background:linear-gradient(to bottom,color-mix(in srgb,var(--bar-base-side) 88%,white),var(--bar-base-side));
+  transform-origin:left bottom;
+  transform:skewY(-38.66deg);
+}
+.tower.add .stock::before,
+.tower:not(.has-stock):not(.overview-tower) .stock::before,
+.tower:not(.has-stock):not(.overview-tower) .stock::after {display:none}
 .tower:not(.has-stock):not(.overview-tower) .stock {box-shadow:none}
 .tower.add .delta {
-  background-image:var(--brick-gain-face);
+  background:linear-gradient(to bottom,var(--bar-gain-front-top),var(--bar-gain-front-bottom));
+  min-height:1px;
+  box-shadow:inset 1px 0 0 #ffffff38,inset 0 1px 0 #ffffff85;
 }
 .tower.add .delta::before {
-  background-image:var(--brick-gain-cap);
+  background:var(--bar-gain-top);
+}
+.tower.add .delta::after {
+  background:linear-gradient(to bottom,color-mix(in srgb,var(--bar-gain-side) 88%,white),var(--bar-gain-side));
 }
 .tower.cut .delta {
-  background:repeating-linear-gradient(135deg,#ffffff80 0 3px,color-mix(in srgb,var(--strong) 31%,transparent) 3px 5px);
+  left:0;
+  right:5px;
+  min-height:0;
+  border:1px dashed color-mix(in srgb,var(--strong) 72%,transparent);
+  border-radius:0;
+  background:repeating-linear-gradient(135deg,#ffffff8c 0 3px,color-mix(in srgb,var(--strong) 22%,transparent) 3px 5px);
   box-shadow:none;
 }
+.tower.cut .delta::before,.tower.cut .delta::after {display:none}
+.tower.is-missing .unknown {right:5px;border-radius:0}
 .seat {
   background:linear-gradient(#fff,#f8fbfd);
 }
 /* END GENERATED BLOCK MATERIALS */
  .contract-picker{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:14px 0 10px;padding:10px 13px;background:white;border:1px solid var(--line);border-radius:12px}.contract-picker label{display:flex;align-items:center;gap:7px;font-size:13px}.contract-picker select,.contract-picker input,.contract-picker button{border:1px solid var(--line);border-radius:7px;background:white;color:var(--ink);padding:5px 7px;font:inherit}.contract-picker button{font-weight:650}.lookup-status{flex-basis:100%;font-size:12px;color:var(--muted)}[data-needs-data][hidden]{display:none!important}.no-contract-data{margin-top:13px;border:1px dashed #bdd0df;border-radius:12px;background:#fff;padding:24px;color:var(--muted)}
-.glyphs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}.glyph-card{min-width:0;text-align:left;background:#f9fbfd;border:1px solid #e1e9ef;border-radius:10px;color:var(--ink);padding:7px 9px}.glyph-card strong,.glyph-card small,.glyph-card span{display:block}.glyph-card strong{font-size:13px}.glyph-card small,.glyph-card span,.glyph-note{color:var(--muted);font-size:11px}.glyph-card svg{display:block;width:100%;height:65px}.glyph-bar{fill:#8ea2b3;opacity:.6}.glyph-bar.latest{opacity:1}.glyph-bar.long{fill:#dd8b5c}.glyph-bar.short{fill:#5a98c5}.glyph-seam{stroke:#fff;stroke-width:1;opacity:.8}.glyph-guide,.glyph-missing-mark{stroke:#8ca1b3;stroke-dasharray:3 2;fill:none}.ratio-dot{fill:#704e97;stroke:#fff;stroke-width:1}.ratio-line{fill:none;stroke:#704e97;stroke-width:2}.glyph-missing{height:65px;display:grid;place-items:center;color:var(--muted);font-size:12px}.glyph-note{margin:5px 0}.glyphs-sub{margin-top:9px}.prior-models{margin-top:5px}.prior-models .model-overview{margin-top:5px}@media(max-width:800px){.glyphs{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:470px){.glyphs{grid-template-columns:repeat(2,minmax(0,1fr))}.glyph-card:last-child{grid-column:1/-1}}
+.glyphs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}.glyph-card{min-width:0;text-align:left;background:#f9fbfd;border:1px solid #e1e9ef;border-radius:10px;color:var(--ink);padding:7px 9px}.glyph-card strong,.glyph-card small,.glyph-card span{display:block}.glyph-card strong{font-size:13px}.glyph-card small,.glyph-card span,.glyph-note{color:var(--muted);font-size:11px}.glyph-card svg{display:block;width:100%;height:65px}.glyph-bar{fill:#8ea2b3;opacity:.68}.glyph-bar.latest{opacity:1}.glyph-bar.long{fill:#dc976d}.glyph-bar.short{fill:#6ba4d0}.glyph-side{fill:#647b8e;opacity:.68}.glyph-side.latest{opacity:1}.glyph-side.long{fill:#bc734a}.glyph-side.short{fill:#4b82ae}.glyph-top{fill:#b7c6d3;opacity:.68}.glyph-top.latest{opacity:1}.glyph-top.long{fill:#fce0cb}.glyph-top.short{fill:#c7e2f5}.glyph-grid{stroke:#e4ebf2;stroke-width:.8;fill:none}.glyph-guide,.glyph-missing-mark{stroke:#8ca1b3;stroke-dasharray:3 2;fill:none}.glyph-axis-label{fill:#74889a;font-size:8px;font-variant-numeric:tabular-nums}.ratio-dot{fill:#704e97;stroke:#fff;stroke-width:1}.ratio-line{fill:none;stroke:#704e97;stroke-width:2}.glyph-missing{height:65px;display:grid;place-items:center;color:var(--muted);font-size:12px}.glyph-note{margin:5px 0}.glyphs-sub{margin-top:9px}.prior-models{margin-top:5px}.prior-models .model-overview{margin-top:5px}@media(max-width:800px){.glyphs{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:470px){.glyphs{grid-template-columns:repeat(2,minmax(0,1fr))}.glyph-card:last-child{grid-column:1/-1}}
 </style>
 </head>
 <body>
 <main>
   <header class="masthead">
-    <div class="identity"><span class="mark" aria-hidden="true"><i></i><i></i></span><div><span id="marketLabel" class="market">国内期货 · RB2705</span><h1 id="heading">螺纹钢席位积木场</h1></div></div>
+    <div class="identity"><span class="mark" aria-hidden="true"><i></i><i></i></span><div><span id="marketLabel" class="market">国内期货 · RB2705</span><h1 id="heading">螺纹钢席位持仓图</h1></div></div>
     <details class="data-menu"><summary>数据</summary><div><button id="sync">联网更新</button><button id="import">导入日榜 / 备份</button><button id="export">导出已收录 JSON</button><input id="files" type="file" accept=".dat,.json" multiple hidden></div></details>
   </header>
 
-  <section class="contract-picker" aria-label="选择品种和合约"><label>品种 <select id="product"></select></label><label>合约月份 <input type="month" id="month"></label><label>榜单日期 <input type="date" id="lookupDate"></label><button id="fetchDay" type="button">现场查榜</button><p id="lookupStatus" class="lookup-status" role="status"></p></section>
+  <section class="contract-picker" aria-label="选择品种和合约"><label>品种 <select id="product"></select></label><label>合约月份 <input type="month" id="month"></label><label>榜单日期 <input type="date" id="lookupDate"></label><button id="fetchDay" type="button">现场查榜</button><button id="fetchAll" type="button">拉取全部历史</button><p id="lookupStatus" class="lookup-status" role="status"></p></section>
   <p id="noContractData" class="no-contract-data" hidden>当前合约没有已收录榜单。可用「现场查榜」或导入对应合约的备份。部分月份未挂牌，或合约未达到排名披露条件。跨交易所联网需从桌面的启动脚本打开。</p>
   <section data-needs-data class="playback" aria-label="日期回放">
     <div class="intro"><div class="eyebrow">日期回放</div><div class="date-line"><time id="dayLabel"></time><span id="coverage"></span><span id="price" class="price-note" hidden></span></div></div>
@@ -114,9 +160,9 @@ dialog{width:min(850px,calc(100% - 24px));max-height:calc(100% - 24px);padding:0
     <p class="kpi-note">净仓差是对应多榜合计减空榜合计。集中度优先以合约单边总持仓为分母，缺少时以同侧前 20 持仓为分母。分母口径一致时才比较百分点变化。</p>
   </section>
   <section data-needs-data class="field" aria-labelledby="fieldTitle">
-    <div class="field-head"><div><h2 id="fieldTitle">席位一览</h2><p>两座塔越高，对应的仓位越多。点任意席位查看数字和历史。</p></div><span id="status" role="status"></span></div>
-    <div class="legend" aria-label="图例"><span><i class="swatch blue"></i>蓝塔 · 空单</span><span><i class="swatch orange"></i>橙塔 · 多单</span><span><i class="swatch gain"></i>实色塔顶 · 增仓</span><span><i class="swatch loss"></i>斜纹虚顶 · 减仓</span><span><i class="swatch missing"></i>框线 · 未上榜</span><span><i class="swatch volume"></i>灰条长度 · 成交量</span></div>
-    <div class="guide-line"><span>▲ 增仓　▼ 减仓　— 持仓不变　⋯ 缺数据　角标为连续天数，↶ 为反向</span><span>灰条越深，换手越高。灰条上的短刻线表示建仓效率。</span></div>
+    <div class="field-head"><div><h2 id="fieldTitle">席位一览</h2><p>立体条柱越高，对应的仓位越多；高度严格按前立面对齐 0% / 25% / 50% / 75% / 100% 水平参考线。点任意席位查看数字和历史。</p></div><span id="status" role="status"></span></div>
+    <div class="legend" aria-label="图例"><span><i class="swatch blue"></i>蓝柱 · 空单</span><span><i class="swatch orange"></i>橙柱 · 多单</span><span><i class="swatch gain"></i>深色柱段 · 增仓</span><span><i class="swatch loss"></i>斜纹虚框 · 减仓</span><span><i class="swatch missing"></i>框线 · 未上榜</span><span><i class="swatch volume"></i>灰条长度 · 成交量</span></div>
+    <div class="guide-line"><span>▲ 增仓　▼ 减仓　— 持仓不变　⋯ 缺数据　角标为连续天数，↶ 为反向</span><span id="scaleInfo"></span><span>灰条越深，换手越高。短刻线表示建仓效率。</span></div>
     <div class="field-tools">
     <label>排序 <select id="sort"><option value="fixed">固定位置</option><option value="long">按净多</option><option value="short">按净空</option><option value="move">按当日增减绝对值</option><option value="volume">按成交量</option></select></label>
     <label>筛选 <select id="filter"><option value="all">全部席位</option><option value="both">只看双榜同现</option><option value="alert">只看异动席位</option></select></label>
@@ -133,10 +179,10 @@ dialog{width:min(850px,calc(100% - 24px));max-height:calc(100% - 24px);padding:0
 
 <dialog id="detail" aria-labelledby="detailName">
   <article class="detail-shell">
-    <header class="detail-head"><div><div class="eyebrow">单席位历史</div><h2 id="detailName"></h2><p>每组积木是一日。点其中一天，查看该日的精确手数。</p></div><button id="closeDetail" class="icon-button" aria-label="关闭详情" autofocus>×</button></header>
-    <div class="detail-tools"><label>历史图 <select id="historyMode"><option value="towers">双塔积木</option><option value="net">零轴净仓柱</option></select></label><label>历史尺子 <select id="historyScale"><option value="global">全局统一尺子</option><option value="seat">单席位独立尺子</option></select></label><label>手动角色 <select id="role"><option value="">未标注</option><option>机构/外资</option><option>高频/量化</option><option>稳健/套保</option></select></label></div>
+    <header class="detail-head"><div><div class="eyebrow">单席位历史</div><h2 id="detailName"></h2><p>每组立体条柱是一日，前立面严格对齐 25% 等分刻度线。点其中一天，查看该日的精确手数。</p></div><button id="closeDetail" class="icon-button" aria-label="关闭详情" autofocus>×</button></header>
+    <div class="detail-tools"><label>历史图 <select id="historyMode"><option value="towers">立体条形图</option><option value="net">零轴净仓柱</option></select></label><label>历史尺子 <select id="historyScale"><option value="global">全局统一尺子</option><option value="seat">单席位独立尺子</option></select></label><label>手动角色 <select id="role"><option value="">未标注</option><option>机构/外资</option><option>高频/量化</option><option>稳健/套保</option></select></label></div>
     <div id="history" class="history"></div><div id="seatGlyphs" class="glyphs glyphs-sub"></div><p id="seatRatio" class="ratio-note"></p>
-    <section class="readout" aria-labelledby="selectedDate"><div class="readout-head"><h3 id="selectedDate"></h3><span id="detailSource"></span></div><div id="figures" class="figures"></div><p id="netNote"></p><p id="rangeReadout" class="ratio-note" hidden></p><p id="ratios" class="ratio-note"></p><button id="goToField" class="plain-button">回到这一天的席位场 →</button></section>
+    <section class="readout" aria-labelledby="selectedDate"><div class="readout-head"><h3 id="selectedDate"></h3><span id="detailSource"></span></div><div id="figures" class="figures"></div><p id="netNote"></p><p id="rangeReadout" class="ratio-note" hidden></p><p id="ratios" class="ratio-note"></p><button id="goToField" class="plain-button">回到这一天的席位图 →</button></section>
   </article>
 </dialog>
 <script>
@@ -318,9 +364,9 @@ function selectContract(){
   $('mode').value='daily';
   loadContract();
   put($('marketLabel'),'国内期货 · '+code);
-  put($('heading'),products[$('product').value]+'席位积木场');
+  put($('heading'),products[$('product').value]+'席位持仓图');
   document.title=$('heading').textContent+' · '+code;
-  $('sync').disabled=false;
+  $('sync').disabled=$('fetchAll').disabled=false;
   refresh();
   if(!archive.size)fetchRanks(true);
   else put($('lookupStatus'),'已打开 '+code+' 的本地记录。');
@@ -330,57 +376,65 @@ async function fetchRanks(quick=false){
   const exchange=exchangeFor(code);
   const target=$('lookupDate').value;
   if(!validDate(target)){put($('lookupStatus'),'请选择有效的榜单日期。');return}
-  stop();$('sync').disabled=true;
+  stop();$('sync').disabled=$('fetchAll').disabled=true;
   const viaProxy=['127.0.0.1','localhost'].includes(location.hostname);
   if(!viaProxy&&!['shfe','ine'].includes(exchange)){
-    $('sync').disabled=false;
+    $('sync').disabled=$('fetchAll').disabled=false;
     put($('lookupStatus'),'请从桌面项目运行「打开席位回放.cmd」，再查询 '+code+' 的'+exchangeNames[exchange]+'榜单。');
     return;
   }
   const end=dateMs(target);
-  const windowDays=quick?12:90;
+  const windowDays=quick?12:380;
   for(let offset=0;offset<windowDays;offset++){
     const day=new Date(end-offset*86400000);
     if(day.getUTCDay()===0||day.getUTCDay()===6)continue;
     const key=day.toISOString().slice(0,10);
     if(archive.get(key)?.source!==sourceFor(code))jobs.push(key);
   }
-  let added=0, missing=0, failures=0, unavailable=false;
+  let added=0, missing=0, failures=0, unavailable=false, emptyStreak=0, batchAdded=0, batchMissing=0;
   async function download(key){
     const suffix=key.replaceAll('-','');
     const url=viaProxy?'/api/rank/'+exchange+'/'+code+'/'+suffix:'https://www.shfe.com.cn/data/tradedata/future/dailydata/pm'+suffix+'.dat';
     try{
       const response=await fetch(url,{signal:AbortSignal.timeout(viaProxy?22000:8000)});
       if(request!==generation)return;
-      if(response.status===404){missing++;return}
+      if(response.status===404){missing++;batchMissing++;return}
       if(response.status===503){unavailable=true;return}
       if(!response.ok)throw Error('HTTP '+response.status);
       const data=await response.json();
       if(request!==generation)return;
       const rows=data.o_cursor??data.o_curinstrument;
       if(!Array.isArray(rows))throw Error('榜单格式无效');
-      if(!rows.some(row=>String(row.INSTRUMENTID??row.INSTRUMENT_ID).trim().toUpperCase()===code)){missing++;return}
+      if(!rows.some(row=>String(row.INSTRUMENTID??row.INSTRUMENT_ID).trim().toUpperCase()===code)){missing++;batchMissing++;return}
       importArchive(data,'pm'+suffix+'.dat');
-      added++;
+      added++;batchAdded++;
     }catch{if(request===generation)failures++}
   }
   try{
     for(let i=0;i<jobs.length;i+=3){
       if(request!==generation)return;
-      put($('lookupStatus'),'正在查询 '+code+' · '+jobs[i]);
-      await Promise.all(jobs.slice(i,i+3).map(download));
+      const slice=jobs.slice(i,i+3);
+      const pctDone=Math.min(100,Math.round(i/Math.max(1,jobs.length)*100));
+      put($('lookupStatus'),'正在拉取 '+code+' · '+slice[0]+(quick?'':'（已新收 '+added+' 天 · 进度 '+pctDone+'%）'));
+      batchAdded=0;batchMissing=0;
+      await Promise.all(slice.map(download));
       if(request!==generation)return;
       if(unavailable)break;
       if(quick&&added>0){save();refresh();break}
+      if(batchAdded===0&&batchMissing===slice.length)emptyStreak+=slice.length;
+      else if(batchAdded>0)emptyStreak=0;
+      if(!quick&&added>0&&((i/3+1)%5===0)){save();refresh()}
+      if(!quick&&emptyStreak>=20&&(added>0||i>=45))break;
       if(failures>=6&&added===0&&missing===0)break;
     }
     if(request!==generation)return;
     const saved=save();
     refresh();
+    const span=dates.length?dates[0]+' 至 '+dates.at(-1)+'（共 '+dates.length+' 天）':'';
     const offline=failures&&!viaProxy?'。若浏览器拦截跨域请求，可运行本地启动脚本后重试':'';
     put($('lookupStatus'),code+' · '+exchangeNames[exchange]+' · '+(unavailable?'缺少跨交易所取数依赖，请用启动脚本完成安装。':'')+'新收录 '+added+' 天'+(missing?' · '+missing+' 日无该合约排名':'')+
-      (failures?' · '+failures+' 次请求失败':'')+(!jobs.length?' · 所选区间已收录':'')+(!saved&&added?' · 浏览器缓存不可用，请导出备份':'')+offline+'。');
-  }finally{if(request===generation)$('sync').disabled=false}
+      (failures?' · '+failures+' 次请求失败':'')+(!jobs.length?' · 所选区间已收录':'')+(span?' · 当前覆盖 '+span:'')+(!saved&&added?' · 浏览器缓存不可用，请导出备份':'')+offline+'。');
+  }finally{if(request===generation)$('sync').disabled=$('fetchAll').disabled=false}
 }
 function setupContracts(){
   $('product').innerHTML=Object.entries(products).sort((a,b)=>a[1].localeCompare(b[1],'zh-CN')).map(([code,name])=>'<option value="'+code+'">'+name+' · '+code+'</option>').join('');
@@ -389,6 +443,7 @@ function setupContracts(){
   $('lookupDate').value=shanghaiDate();
   $('product').onchange=$('month').onchange=selectContract;
   $('fetchDay').onclick=()=>fetchRanks(true);
+  $('fetchAll').onclick=()=>fetchRanks(false);
   $('sync').onclick=()=>fetchRanks(false);
 }
 
@@ -500,8 +555,8 @@ function kpi(label,value,sub){
   return '<div class="kpi"><span>'+label+'</span><strong>'+value+'</strong><small>'+sub+'</small></div>';
 }
 const glyphSpecs=[
-  ['long','多单持仓','橙色积木高，表示多单多'],
-  ['short','空单持仓','蓝色积木高，表示空单多'],
+  ['long','多单持仓','橙色条柱高，表示多单多'],
+  ['short','空单持仓','蓝色条柱高，表示空单多'],
   ['net','净持仓','零线上方净多，下方净空'],
   ['volume','成交量','灰色柱高，表示成交多'],
   ['ratio','多空手数比','虚线代表多单和空单一样多']
@@ -522,35 +577,40 @@ function chartSeries(days,seat=''){
   });
 }
 const svgFrame=shapes=>'<svg viewBox="0 0 170 72" aria-hidden="true" focusable="false">'+shapes+'</svg>';
+function bar3D(x,y,w,h,cls,dx=3.5,dy=2.8,down=false){
+  const right=x+w,bottom=y+h;
+  const front='<rect x="'+x.toFixed(2)+'" y="'+y.toFixed(2)+'" width="'+w.toFixed(2)+'" height="'+h.toFixed(2)+'" class="glyph-bar '+cls+'"/>';
+  if(h<=0.3)return front;
+  const side='<polygon points="'+right.toFixed(2)+','+y.toFixed(2)+' '+(right+dx).toFixed(2)+','+(y-dy).toFixed(2)+' '+(right+dx).toFixed(2)+','+(bottom-dy).toFixed(2)+' '+right.toFixed(2)+','+bottom.toFixed(2)+'" class="glyph-side '+cls+'"/>';
+  const top=down?'':'<polygon points="'+x.toFixed(2)+','+y.toFixed(2)+' '+(x+dx).toFixed(2)+','+(y-dy).toFixed(2)+' '+(right+dx).toFixed(2)+','+(y-dy).toFixed(2)+' '+right.toFixed(2)+','+y.toFixed(2)+'" class="glyph-top '+cls+'"/>';
+  return front+side+top;
+}
 function glyphPlot(key,series,sharedScale){
-  const n=series.length, xs=i=>n===1?85:19+i*132/(n-1);
+  const n=series.length, xs=i=>n===1?85:22+i*126/(n-1);
   const raw=series.map(row=>row[key]);
   const values=raw.filter(value=>value!=null);
   if(!values.length)return '<div class="glyph-missing">未收录</div>';
-  const width=Math.min(22,106/n);
+  const width=Math.min(18,92/n);
   if(key==='ratio'){
     const span=Math.max(.02,...values.map(v=>Math.abs(v-1)));
-    const y=v=>34-(v-1)/span*25;
+    const y=v=>35-(v-1)/span*25;
     const lines=raw.map((v,i)=>v!=null&&i>0&&raw[i-1]!=null?'<path d="M'+xs(i-1)+' '+y(raw[i-1])+' L'+xs(i)+' '+y(v)+'" class="ratio-line"/>':'').join('');
     const dots=raw.map((v,i)=>v==null?'':'<circle cx="'+xs(i)+'" cy="'+y(v)+'" r="'+(i===n-1?4:3)+'" class="ratio-dot"/>').join('');
-    return svgFrame('<path d="M7 34 H164" class="glyph-guide"/>'+lines+dots);
+    return svgFrame('<path d="M24 35 H164" class="glyph-guide"/><text x="2" y="38" class="glyph-axis-label">1.0×</text>'+lines+dots);
   }
   const max=sharedScale??Math.max(1,...values.map(Math.abs));
-  const baseline=key==='net'?34:62;
-  const height=key==='net'?25:49;
+  const baseline=key==='net'?35:62;
+  const height=key==='net'?24:48;
+  const refs=key==='net'?'<path d="M7 '+(baseline-height)+' H164 M7 '+(baseline+height)+' H164" class="glyph-grid"/>':'<path d="M7 '+(baseline-height/2)+' H164 M7 '+(baseline-height)+' H164" class="glyph-grid"/>';
   const guide='<path d="M7 '+baseline+' H164" class="glyph-guide"/>';
   const bars=raw.map((v,i)=>{
     if(v==null)return '<path class="glyph-missing-mark" d="M'+(xs(i)-4)+' '+baseline+' h8"/>';
-    const h=Math.max(1,Math.abs(v)/max*height);
+    const h=Math.abs(v)/max*height;
     const y=v<0?baseline:baseline-h;
-    const cls=key==='net'?(v<0?'short':'long'):key;
-    const left=xs(i)-width/2;
-    const block=key==='long'||key==='short';
-    let seams='';
-    if(block)for(let mark=y+8;mark<y+h-1;mark+=8)seams+='<path class="glyph-seam" d="M'+left+' '+mark+' h'+width+'"/>';
-    return '<rect x="'+left+'" y="'+y+'" width="'+width+'" height="'+h+'" rx="'+(block?1:2)+'" class="glyph-bar '+cls+' '+(i===n-1?'latest':'')+'"/>'+seams;
+    const cls=(key==='net'?(v<0?'short':'long'):key)+(i===n-1?' latest':'');
+    return bar3D(xs(i)-width/2-1.5,y,width,h,cls,3.5,2.8,v<0);
   }).join('');
-  return svgFrame(guide+bars);
+  return svgFrame(refs+guide+bars);
 }
 function lastCaption(key,series){
   const value=series.at(-1)?.[key];
@@ -809,11 +869,14 @@ function render(status=true){
   $('next').disabled=range||index===dates.length-1;
   $('play').disabled=$('range').disabled=range||dates.length<2;
   $('period').hidden=!range;
-  put($('intervalInfo'),range?'塔高表示 B − A 的持仓变化（'+(metricMode()==='relative'?'占 A 持仓百分比':'手')+'），两端都上榜才能比较。成交和概览显示 B 日。':
-    metricMode()==='relative'?'塔高表示当日增减占自身前日持仓的百分比。前日基准缺失或为零时留空。':'');
+  const opts=buildOptions(view);
+  const scaleLabel=metricMode()==='relative'?'满格 '+percent(opts.stock):'满格 '+fmt(Math.round(opts.stock))+' 手';
+  put($('scaleInfo'),'统一尺子：'+scaleLabel);
+  put($('intervalInfo'),range?'柱高表示 B − A 的持仓变化（'+(metricMode()==='relative'?'占 A 持仓百分比':'手')+'），两端都上榜才能比较。成交和概览显示 B 日。':
+    metricMode()==='relative'?'柱高表示当日增减占自身前日持仓的百分比。前日基准缺失或为零时留空。':'');
   if(status)put($('status'),day.source);
   updateKpis(day);
-  visibleSeats(day,view,buildOptions(view));
+  visibleSeats(day,view,opts);
 }
 function startPlayback(){
   if(timer){stop();return}
@@ -912,10 +975,16 @@ function historyNet(name){
   return Math.max(1,...dates.map(date=>Math.abs(both(archive.get(date),name)?.[0]??0)));
 }
 function netGraphic(pair,scale){
-  const y=52, h=pair?Math.abs(pair[0])/scale*43:0;
-  const shape=pair==null?'<rect x="33" y="43" width="24" height="18" rx="2" class="net-missing"/>':
-    '<rect x="31" y="'+(pair[0]>=0?y-h:y)+'" width="28" height="'+(pair[0]===0?1:h)+'" rx="2" class="'+(pair[0]>=0?'net-up':'net-down')+'"/>';
-  return '<svg class="zero-plot" aria-hidden="true" viewBox="0 0 90 105"><path d="M 6 52 H 84" stroke="#74889a" stroke-dasharray="3 2"/>'+shape+'</svg>';
+  const base=52, maxH=42, h=pair?Math.abs(pair[0])/scale*maxH:0;
+  const refs='<path d="M 6 10 H 84 M 6 31 H 84 M 6 73 H 84 M 6 94 H 84" stroke="#e4ebf2" stroke-width="1"/><path d="M 6 52 H 84" stroke="#74889a" stroke-dasharray="3 2"/>';
+  if(pair==null)return '<svg class="zero-plot" aria-hidden="true" viewBox="0 0 90 105">'+refs+'<rect x="32" y="43" width="24" height="18" class="net-missing"/></svg>';
+  const isNeg=pair[0]<0, y=isNeg?base:base-h, x=30, w=25, dx=5, dy=4;
+  const fill=isNeg?'#6ba4d0':'#dc976d', side=isNeg?'#4b82ae':'#bc734a', top=isNeg?'#c7e2f5':'#fce0cb';
+  const bar=h<=0.4?'<rect x="'+x+'" y="'+(base-.5)+'" width="'+w+'" height="1" fill="'+fill+'"/>':
+    '<rect x="'+x+'" y="'+y.toFixed(2)+'" width="'+w+'" height="'+h.toFixed(2)+'" fill="'+fill+'"/>'+
+    '<polygon points="'+(x+w)+','+y.toFixed(2)+' '+(x+w+dx)+','+(y-dy).toFixed(2)+' '+(x+w+dx)+','+(y+h-dy).toFixed(2)+' '+(x+w)+','+(y+h).toFixed(2)+'" fill="'+side+'"/>'+
+    (isNeg?'':'<polygon points="'+x+','+y.toFixed(2)+' '+(x+dx)+','+(y-dy).toFixed(2)+' '+(x+w+dx)+','+(y-dy).toFixed(2)+' '+(x+w)+','+y.toFixed(2)+'" fill="'+top+'"/>');
+  return '<svg class="zero-plot" aria-hidden="true" viewBox="0 0 90 105">'+refs+bar+'</svg>';
 }
 function drawHistory(){
   const scaled=$('historyScale').value==='seat';
