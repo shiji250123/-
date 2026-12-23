@@ -13,6 +13,20 @@
 .barlist:not(.compare){grid-template-columns:1fr}
 .change-up{color:#d40000;font-weight:650}.change-down{color:#167247;font-weight:650}
 .v-card.delta .chart-bar{fill:#d40000}.v-card.delta .chart-bar.negative{fill:#167247;opacity:1}
+.overview{grid-template-columns:minmax(0,1fr);gap:11px}
+.side-panel{display:grid;grid-template-columns:minmax(160px,.85fr) 116px minmax(0,2.1fr);align-items:center;gap:8px 18px}
+.side-panel h3,.side-panel .pie-choice,.side-panel .subnote{margin:0}
+.side-panel .pie-choice{margin:5px 0}
+.side-panel .donut{width:104px;height:104px;margin:0 auto}
+.side-panel .donut-center{width:66px;height:66px;font-size:11px}
+.side-panel .legend{grid-template-columns:repeat(2,minmax(0,1fr));margin:0;gap:4px 12px}
+.side-panel .legend>div{padding:2px 0;border-bottom:1px solid #e7eef5}
+.side-panel .legend>div>span{min-width:0;overflow-wrap:anywhere}
+.v-seats{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(max-width:1080px){.v-seats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:850px){.v-seats{grid-template-columns:repeat(3,minmax(0,1fr))}.side-panel{grid-template-columns:minmax(125px,1fr) 102px minmax(0,1.8fr);gap:7px 10px}.side-panel .donut{width:92px;height:92px}.side-panel .donut-center{width:57px;height:57px}.side-panel .legend{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:540px){.v-seats{grid-template-columns:repeat(2,minmax(0,1fr))}.side-panel{grid-template-columns:86px minmax(0,1fr)}.side-panel .pie-intro{grid-column:1/-1}.side-panel .donut{width:78px;height:78px}.side-panel .donut-center{width:48px;height:48px;font-size:9px}}
+
 </style>
 </head>
 <body><main>
@@ -27,7 +41,7 @@
 <div id="body">
 <div id="kpis" class="kpis"></div><p id="sparkRange" class="spark-range"></p><p id="brief" class="brief"></p>
 <section class="panel" aria-labelledby="rankHeading"><div class="section-head"><div><h2 id="rankHeading">哪个席位手数最多？</h2><p class="subnote">条越长手数越多。点任何一行，查看该席位手数和日增减。</p></div><div id="kind" class="group" aria-label="切换榜单"></div></div>
-<div class="overview"><div><div class="group"><button id="bySize" aria-pressed="true">看手数</button><button id="byDelta" aria-pressed="false">看日增减</button></div><p id="barKey" class="caption"></p><div id="bars" class="barlist"></div></div><aside id="pie" class="side-panel" aria-label="席位占比"></aside></div></section>
+<div class="overview"><aside id="pie" class="side-panel" aria-label="席位占比"></aside><div><div class="group"><button id="bySize" aria-pressed="true">看手数</button><button id="byDelta" aria-pressed="false">看日增减</button></div><p id="barKey" class="caption"></p><div id="bars" class="barlist"></div></div></div></section>
 <section class="panel"><div class="section-head"><div><h2>最近怎么变？</h2><p id="trendHint" class="subnote"></p></div><div class="group"><select id="historyMetric" aria-label="历史指标"><option value="ratio">多空手数比</option><option value="dual">多空持仓对比</option><option value="net">榜单净仓</option><option value="volume">成交榜合计</option></select><select id="historySpan" aria-label="历史范围"><option value="10">近 10 个收录日</option><option value="30">近 30 个收录日</option><option value="all">全部已收录</option></select></div></div>
 <div id="chart"></div><p class="caption" id="rangeNote"></p></section>
 <details class="panel"><summary>当天完整数据</summary><div id="allData"></div><button id="export" class="more">导出当日 CSV</button></details>
@@ -320,7 +334,7 @@ function showPie(day){
   const view=kind==='compare'?pieSide:kind;
   const controls=kind==='compare'?'<div class="group pie-choice"><button data-pie="long" aria-pressed="'+(view==='long')+'">多单占比</button><button data-pie="short" aria-pressed="'+(view==='short')+'">空单占比</button></div>':'';
   const rows=rowsFor(day,view);
-  if(!rows.length){$('pie').innerHTML='<h3>榜单占比</h3>'+controls+'<p class="gap">没有可用于计算的数据。</p>';return}
+  if(!rows.length){$('pie').innerHTML='<div class="pie-intro"><h3>榜单占比</h3>'+controls+'<p class="subnote">没有可用于计算的数据。</p></div>';return}
   const parts=pieParts(day,rows,view);
   const sum=parts.reduce((n,r)=>n+r[1],0);
   let offset=0;
@@ -328,7 +342,7 @@ function showPie(day){
     const start=offset;offset+=sum?r[1]/sum*100:0;
     return ring[i]+' '+start+'% '+offset+'%';
   });
-  $('pie').innerHTML='<h3>'+(view==='net'?'净多与净空席位分布':'前五席位占比')+'</h3>'+controls+'<p class="subnote">'+(view==='net'?'按席位家数计。':'以当日已披露的本榜手数为分母。')+'</p>'+
+  $('pie').innerHTML='<div class="pie-intro"><h3>'+(view==='net'?'净多与净空席位分布':'前五席位占比')+'</h3>'+controls+'<p class="subnote">'+(view==='net'?'按席位家数计。':'以当日已披露的本榜手数为分母。')+'</p></div>'+
     '<div class="donut" aria-hidden="true" style="background:'+(sum?'conic-gradient('+stops.join(',')+')':'#d6e2eb')+'"><div class="donut-center">'+(view==='net'?'席位分布':'本榜占比')+'</div></div>'+
     '<div class="legend">'+parts.map(([label,value,shown],i)=>'<div><span><i class="dot" style="background:'+ring[i]+'"></i>'+esc(label)+'</span><strong>'+esc(shown??(sum?pct(value/sum):'—'))+'</strong></div>').join('')+'</div>';
 }
