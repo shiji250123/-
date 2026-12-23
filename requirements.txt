@@ -1,6 +1,0 @@
-streamlit>=1.69,<2
-akshare==1.20.88
-pandas>=2.2,<4
-openpyxl>=3.1,<4
-plotly>=6,<7
-pyecharts>=2,<3
