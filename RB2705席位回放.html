@@ -80,16 +80,19 @@ dialog{width:min(850px,calc(100% - 24px));max-height:calc(100% - 24px);padding:0
   background:linear-gradient(#fff,#f8fbfd);
 }
 /* END GENERATED BLOCK MATERIALS */
+ .contract-picker{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:14px 0 10px;padding:10px 13px;background:white;border:1px solid var(--line);border-radius:12px}.contract-picker label{display:flex;align-items:center;gap:7px;font-size:13px}.contract-picker select,.contract-picker input,.contract-picker button{border:1px solid var(--line);border-radius:7px;background:white;color:var(--ink);padding:5px 7px;font:inherit}.contract-picker button{font-weight:650}.lookup-status{flex-basis:100%;font-size:12px;color:var(--muted)}[data-needs-data][hidden]{display:none!important}.no-contract-data{margin-top:13px;border:1px dashed #bdd0df;border-radius:12px;background:#fff;padding:24px;color:var(--muted)}
 </style>
 </head>
 <body>
 <main>
   <header class="masthead">
-    <div class="identity"><span class="mark" aria-hidden="true"><i></i><i></i></span><div><span class="market">上海期货交易所 · RB2705</span><h1>螺纹钢席位积木场</h1></div></div>
+    <div class="identity"><span class="mark" aria-hidden="true"><i></i><i></i></span><div><span id="marketLabel" class="market">上海期货交易所 · RB2705</span><h1 id="heading">螺纹钢席位积木场</h1></div></div>
     <details class="data-menu"><summary>数据</summary><div><button id="sync">联网更新</button><button id="import">导入日榜 / 备份</button><button id="export">导出已收录 JSON</button><input id="files" type="file" accept=".dat,.json" multiple hidden></div></details>
   </header>
 
-  <section class="playback" aria-label="日期回放">
+  <section class="contract-picker" aria-label="选择品种和合约"><label>品种 <select id="product"></select></label><label>合约月份 <input type="month" id="month"></label><label>榜单日期 <input type="date" id="lookupDate"></label><button id="fetchDay" type="button">现场查榜</button><p id="lookupStatus" class="lookup-status" role="status"></p></section>
+  <p id="noContractData" class="no-contract-data" hidden>当前合约没有已收录榜单。可用「现场查榜」或导入上期所日榜文件。部分月份未挂牌，或合约未达到排名披露条件。</p>
+  <section data-needs-data class="playback" aria-label="日期回放">
     <div class="intro"><div class="eyebrow">日期回放</div><div class="date-line"><time id="dayLabel"></time><span id="coverage"></span><span id="price" class="price-note" hidden></span></div></div>
     <div class="transport">
       <button id="prev" class="icon-button" aria-label="前一收录日" title="前一收录日">‹</button>
@@ -99,7 +102,7 @@ dialog{width:min(850px,calc(100% - 24px));max-height:calc(100% - 24px);padding:0
     <div class="scrubber"><label class="sr-only" for="range">选择回放日期</label><input id="range" type="range" min="0" value="0"><div class="endpoints"><span id="firstDate"></span><span id="lastDate"></span></div></div>
   </section>
 
-  <section class="kpi-band" aria-label="市场数据概览">
+  <section data-needs-data class="kpi-band" aria-label="市场数据概览">
     <div class="kpi-head"><h2>榜单概览</h2><span id="delivery" class="return-hint"></span></div>
     <p id="brief" class="brief"></p>
     <div id="kpiModels" class="model-overview"></div>
@@ -108,7 +111,7 @@ dialog{width:min(850px,calc(100% - 24px));max-height:calc(100% - 24px);padding:0
     <details class="cohort"><summary>同口径增减与进出榜</summary><div id="cohort"></div></details>
     <p class="kpi-note">净仓差是对应多榜合计减空榜合计。集中度优先以合约单边总持仓为分母，缺少时以同侧前 20 持仓为分母。分母口径一致时才比较百分点变化。</p>
   </section>
-  <section class="field" aria-labelledby="fieldTitle">
+  <section data-needs-data class="field" aria-labelledby="fieldTitle">
     <div class="field-head"><div><h2 id="fieldTitle">席位一览</h2><p>两座塔越高，对应的仓位越多。点任意席位查看数字和历史。</p></div><span id="status" role="status"></span></div>
     <div class="legend" aria-label="图例"><span><i class="swatch blue"></i>蓝塔 · 空单</span><span><i class="swatch orange"></i>橙塔 · 多单</span><span><i class="swatch gain"></i>实色塔顶 · 增仓</span><span><i class="swatch loss"></i>斜纹虚顶 · 减仓</span><span><i class="swatch missing"></i>框线 · 未上榜</span><span><i class="swatch volume"></i>灰条长度 · 成交量</span></div>
     <div class="guide-line"><span>▲ 增仓　▼ 减仓　— 持仓不变　⋯ 缺数据　角标为连续天数，↶ 为反向</span><span>灰条越深，换手越高。灰条上的短刻线表示建仓效率。</span></div>
@@ -123,7 +126,7 @@ dialog{width:min(850px,calc(100% - 24px));max-height:calc(100% - 24px);padding:0
     <div id="field" class="tiles"></div>
   </section>
 
-  <details class="sources"><summary>数据来源与截图核对</summary><div id="audit"></div><p>未上榜的一侧没有公开手数。已有数字以来源当日公布口径为准，成交柱采用独立刻度。</p><p><a href="https://x.qhkch.com/variety/position?code=rb2705&amp;variety=%E8%9E%BA%E7%BA%B9%E9%92%A2">奇货可查</a> · <a href="https://www.yyyyyyyy.cloud/p/RB/">盘鉴</a> · <a href="https://www.shfe.com.cn/reports/tradedata/dailyandweeklydata/dailyranking/decl/202401/t20240117_331641.html">上期所披露规则</a></p></details>
+  <details data-needs-data class="sources"><summary>数据来源与截图核对</summary><div id="audit"></div><p>未上榜的一侧没有公开手数。已有数字以来源当日公布口径为准，成交柱采用独立刻度。</p><p><a href="https://x.qhkch.com/variety/position?code=rb2705&amp;variety=%E8%9E%BA%E7%BA%B9%E9%92%A2">奇货可查</a> · <a href="https://www.yyyyyyyy.cloud/p/RB/">盘鉴</a> · <a href="https://www.shfe.com.cn/reports/tradedata/dailyandweeklydata/dailyranking/decl/202401/t20240117_331641.html">上期所披露规则</a></p></details>
 </main>
 
 <dialog id="detail" aria-labelledby="detailName">
@@ -277,14 +280,98 @@ function quadrant(day,previous,comparisons){
 
 const $ = id => document.getElementById(id);
 const sides = bookSides;
-const archive = new Map(seed.map(day => [day.date,normalizeDay(day)]));
-const storageKey = 'rb2705-ranked-days-v1';
-try {
-  configureRoles(JSON.parse(localStorage.getItem(configKey)||'{}'));
-  for(const day of JSON.parse(localStorage.getItem(storageKey)||'[]')){
-    try{mergeDay(day)}catch{}
+const products={RB:'螺纹钢',HC:'热轧卷板',WR:'线材',SS:'不锈钢',CU:'铜',AL:'铝',ZN:'锌',PB:'铅',NI:'镍',SN:'锡',AU:'黄金',AG:'白银',FU:'燃料油',BU:'石油沥青',RU:'天然橡胶',SP:'纸浆',AO:'氧化铝',BR:'丁二烯橡胶',AD:'铸造铝合金',OP:'胶版印刷纸'};
+let contract='RB2705', archive, generation=0;
+const contractKey=()=>contract==='RB2705'?'rb2705-ranked-days-v1':'shfe-ranked-days-v1:'+contract;
+function loadContract(){
+  archive=new Map(contract==='RB2705'?seed.map(day=>[day.date,normalizeDay(day)]):[]);
+  try{
+    for(const day of JSON.parse(localStorage.getItem(contractKey())||'[]')){
+      try{mergeDay(day)}catch{}
+    }
+  }catch{}
+}
+function shanghaiDate(){return new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Shanghai'})}
+function selectContract(){
+  const month=$('month').value;
+  if(!/^20\d{2}-(0[1-9]|1[0-2])$/.test(month)){put($('lookupStatus'),'请选择有效的合约月份。');return}
+  const code=$('product').value+month.slice(2,4)+month.slice(5);
+  if(code===contract)return;
+  generation++;
+  stop();
+  if($('detail').open)$('detail').close();
+  contract=code;
+  $('mode').value='daily';
+  loadContract();
+  put($('marketLabel'),'上海期货交易所 · '+code);
+  put($('heading'),products[$('product').value]+'席位积木场');
+  document.title=$('heading').textContent+' · '+code;
+  $('sync').disabled=false;
+  refresh();
+  if(!archive.size)fetchRanks(true);
+  else put($('lookupStatus'),'已打开 '+code+' 的本地记录。');
+}
+async function fetchRanks(quick=false){
+  const request=++generation, code=contract, jobs=[];
+  const target=$('lookupDate').value;
+  if(!validDate(target)){put($('lookupStatus'),'请选择有效的榜单日期。');return}
+  stop();$('sync').disabled=true;
+  const viaProxy=['127.0.0.1','localhost'].includes(location.hostname);
+  const end=dateMs(target);
+  const windowDays=quick?12:90;
+  for(let offset=0;offset<windowDays;offset++){
+    const day=new Date(end-offset*86400000);
+    if(day.getUTCDay()===0||day.getUTCDay()===6)continue;
+    const key=day.toISOString().slice(0,10);
+    if(archive.get(key)?.source!=='上期所 · 日度排名')jobs.push(key);
   }
-} catch {}
+  let added=0, missing=0, failures=0;
+  async function download(key){
+    const suffix=key.replaceAll('-','');
+    const url=viaProxy?'/api/rank/'+suffix:'https://www.shfe.com.cn/data/tradedata/future/dailydata/pm'+suffix+'.dat';
+    try{
+      const response=await fetch(url,{signal:AbortSignal.timeout(8000)});
+      if(request!==generation)return;
+      if(response.status===404){missing++;return}
+      if(!response.ok)throw Error('HTTP '+response.status);
+      const data=await response.json();
+      if(request!==generation)return;
+      const rows=data.o_cursor??data.o_curinstrument;
+      if(!Array.isArray(rows))throw Error('榜单格式无效');
+      if(!rows.some(row=>String(row.INSTRUMENTID??row.INSTRUMENT_ID).trim().toUpperCase()===code)){missing++;return}
+      importArchive(data,'pm'+suffix+'.dat');
+      added++;
+    }catch{if(request===generation)failures++}
+  }
+  try{
+    for(let i=0;i<jobs.length;i+=3){
+      if(request!==generation)return;
+      put($('lookupStatus'),'正在查询 '+code+' · '+jobs[i]);
+      await Promise.all(jobs.slice(i,i+3).map(download));
+      if(request!==generation)return;
+      if(quick&&added>0){save();refresh();break}
+      if(failures>=6&&added===0&&missing===0)break;
+    }
+    if(request!==generation)return;
+    const saved=save();
+    refresh();
+    const offline=failures&&!viaProxy?'。若浏览器拦截跨域请求，可运行本地启动脚本后重试':'';
+    put($('lookupStatus'),code+' · 新收录 '+added+' 天'+(missing?' · '+missing+' 日无该合约排名':'')+
+      (failures?' · '+failures+' 次请求失败':'')+(!jobs.length?' · 所选区间已收录':'')+(!saved&&added?' · 浏览器缓存不可用，请导出备份':'')+offline+'。');
+  }finally{if(request===generation)$('sync').disabled=false}
+}
+function setupContracts(){
+  $('product').innerHTML=Object.entries(products).map(([code,name])=>'<option value="'+code+'">'+name+' · '+code+'</option>').join('');
+  $('product').value='RB';
+  $('month').value='2027-05';
+  $('lookupDate').value=shanghaiDate();
+  $('product').onchange=$('month').onchange=selectContract;
+  $('fetchDay').onclick=()=>fetchRanks(true);
+  $('sync').onclick=()=>fetchRanks(false);
+}
+
+try{configureRoles(JSON.parse(localStorage.getItem(configKey)||'{}'))}catch{}
+loadContract();
 const fmt = value => value.toLocaleString('zh-CN');
 const signed = value => (value>0?'+':'')+fmt(value);
 const escape = value => String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
@@ -509,9 +596,11 @@ function updateKpis(day){
 }
 function deliveryText(date){
   const [year,month,day]=date.split('-').map(Number);
-  const remain=Math.round((Date.UTC(2027,4,1)-Date.UTC(year,month-1,day))/86400000);
-  if(remain>0)return '距 2027 年 5 月交割月 '+remain+' 天'+(remain<=45?' · 临近交割月，可关注移仓':'');
-  if(year===2027&&month===5)return '已进入 2027 年 5 月交割月';
+  const deliveryYear=2000+Number(contract.slice(-4,-2)),deliveryMonth=Number(contract.slice(-2));
+  const label=deliveryYear+' 年 '+deliveryMonth+' 月';
+  const remain=Math.round((Date.UTC(deliveryYear,deliveryMonth-1,1)-Date.UTC(year,month-1,day))/86400000);
+  if(remain>0)return '距 '+label+'交割月 '+remain+' 天'+(remain<=45?' · 临近交割月，可关注移仓':'');
+  if(year===deliveryYear&&month===deliveryMonth)return '已进入 '+label+'交割月';
   return '已过合约交割月份';
 }
 function pairView(pair,options){
@@ -640,7 +729,7 @@ function setupControls(){
   $('mode').onchange=()=>{stop();render()};
   for(const id of ['from','to'])$(id).onchange=()=>{normalizePeriod(id);render()};
   document.addEventListener('keydown',event=>{
-    if(event.defaultPrevented||event.repeat||event.ctrlKey||event.metaKey||event.altKey||$('detail').open||isRange())return;
+    if(!dates.length||event.defaultPrevented||event.repeat||event.ctrlKey||event.metaKey||event.altKey||$('detail').open||isRange())return;
     if(event.target.closest?.('input,select,textarea,[contenteditable=true]')||(event.key===' '&&event.target.closest?.('button,a,summary')))return;
     if(!['ArrowLeft','ArrowRight',' '].includes(event.key))return;
     event.preventDefault();
@@ -660,6 +749,10 @@ function jump(to){
 }
 function refresh(preferred){
   dates=[...archive.keys()].sort();
+  $('noContractData').hidden=dates.length>0;
+  $('export').disabled=!dates.length;
+  for(const section of document.querySelectorAll('[data-needs-data]'))section.hidden=!dates.length;
+  if(!dates.length)return;
   index=Math.max(0,dates.indexOf(preferred||dates.at(-1)));
   measure();
   updatePeriods();
@@ -773,6 +866,7 @@ setupDetail();
 function audit() {
   const snap = seed[1];
   const latest = archive.get(snap.date);
+  if(contract!=='RB2705'||!latest){put($('audit'),contract+' 的日榜以该合约导入数据为准。');return}
   let common = 0, matched = 0;
   for (const side of ['long','short']) for(const [name,[value,delta]] of Object.entries(snap[side])) {
     const prior = seed[0][side][name];
@@ -798,7 +892,7 @@ function parse(document,date){
     ['short','PARTICIPANTABBR3','CJ3','CJ3_CHG']
   ];
   for(const row of rows){
-    if(String(row.INSTRUMENTID??row.INSTRUMENT_ID).trim().toLowerCase()!=='rb2705')continue;
+    if(String(row.INSTRUMENTID??row.INSTRUMENT_ID).trim().toUpperCase()!==contract)continue;
     const rank=Number(row.RANK);
     if(!Number.isInteger(rank)||rank<1||rank>20)continue;
     for(const [side,n,v,d] of fields){
@@ -809,35 +903,36 @@ function parse(document,date){
       day[side][name]=[size,change];
     }
   }
-  if(!bookSides.some(side=>Object.keys(day[side]).length))throw Error('该日没有可用的 RB2705 排名');
+  if(!bookSides.some(side=>Object.keys(day[side]).length))throw Error('该日没有可用的 '+contract+' 排名');
   if(!bookSides.every(side=>Object.keys(day[side]).length===20))day.source='上期所 · 日度排名（部分字段）';
-  if(date===seed[1].date)day.net=seed[1].net;
+  if(contract==='RB2705'&&date===seed[1].date)day.net=seed[1].net;
   for(const key of marketFields)if(document.market?.[key]!=null||document[key]!=null)day[key]=document.market?.[key]??document[key];
   return normalizeDay(day);
 }
 function save(){
   try{
-    localStorage.setItem(storageKey,JSON.stringify([...archive.values()]));
+    localStorage.setItem(contractKey(),JSON.stringify([...archive.values()]));
     localStorage.setItem(configKey,JSON.stringify(seatRoles));
     return true;
   }catch{return false}
 }
 function exportArchive(){
-  const data={schema:'rb2705-seat-archive',version:2,contract:'RB2705',days:dates.map(date=>archive.get(date)),roles:seatRoles};
+  const data={schema:'rb2705-seat-archive',version:2,contract,days:dates.map(date=>archive.get(date)),roles:seatRoles};
   const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
   const link=document.createElement('a');
-  link.href=url;link.download='RB2705席位备份_'+dates.at(-1)+'.json';
+  link.href=url;link.download=contract+'席位备份_'+dates.at(-1)+'.json';
   document.body.append(link);link.click();link.remove();
   setTimeout(()=>URL.revokeObjectURL(url),1000);
   put($('status'),'已导出 '+dates.length+' 个交易日和手动标签。');
 }
 function importArchive(payload,name){
-  if(payload?.schema==='rb2705-seat-archive'&&payload.contract==='RB2705'&&Array.isArray(payload.days)&&payload.days.length){
+  if(payload?.schema==='rb2705-seat-archive'&&payload.contract===contract&&Array.isArray(payload.days)&&payload.days.length){
     const days=payload.days.map(normalizeDay);
     for(const day of days)mergeDay(day);
     configureRoles(payload.roles);
     return days.length;
   }
+  if(payload?.schema==='rb2705-seat-archive')throw Error('备份合约或格式不匹配，请先选对应合约');
   const match=/^pm(\d{4})(\d{2})(\d{2})(?:\s*(?:\(\s*\d+\s*\)|（\s*\d+\s*）|[-_. ]+[^.]+))*\.(?:dat|json)$/i.exec(name);
   if(!match)throw Error('请导入备份 JSON 或 pmYYYYMMDD.dat（日榜副本也可）');
   const day=parse(payload,match.slice(1,4).join('-'));
@@ -852,47 +947,20 @@ function setupIO(){
   $('import').onclick=()=>$('files').click();
   $('files').onchange=async()=>{
     let count=0;
+    const importingContract=contract;
     const errors=[];
     for(const file of $('files').files){
-      try{count+=importArchive(JSON.parse((await file.text()).replace(/^\uFEFF/,'')),file.name)}
+      try{const content=await file.text();if(contract!==importingContract)return;count+=importArchive(JSON.parse(content.replace(/^\uFEFF/,'')),file.name)}
       catch(error){errors.push(file.name+' '+error.message)}
     }
     $('files').value='';stop();
     const saved=save();refresh();
-    put($('status'),'导入 '+count+' 个交易日。'+(!saved&&count?' 缓存不可用，请导出备份。':'')+(errors.length?' '+errors.join('；'):''));
+    put($('lookupStatus'),'导入 '+count+' 个交易日。'+(!saved&&count?' 缓存不可用，请导出备份。':'')+(errors.length?' '+errors.join('；'):''));
   };
 }
 
 setupIO();
-$('sync').onclick=async()=>{
-  $('sync').disabled=true;stop();
-  let added=0, failures=0, tried=0;
-  const today = new Date(new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Shanghai'})+'T12:00:00Z');
-  const jobs=[];
-  for(let offset=0;offset<90;offset++){
-    const date=new Date(today);date.setUTCDate(date.getUTCDate()-offset);
-    if(date.getUTCDay()===0||date.getUTCDay()===6)continue;
-    const key=date.toISOString().slice(0,10);
-    if(archive.get(key)?.source!=='上期所 · 日度排名')jobs.push(key);
-  }
-  async function download(key){
-    tried++;
-    try{
-      const url='https://www.shfe.com.cn/data/tradedata/future/dailydata/pm'+key.replaceAll('-','')+'.dat';
-      const response=await fetch(url,{signal:AbortSignal.timeout(6000)});
-      if(!response.ok)throw Error('HTTP '+response.status);
-      importArchive(await response.json(),'pm'+key.replaceAll('-','')+'.dat');added++;
-    }catch{failures++}
-  }
-  for(let i=0;i<jobs.length;i+=4){
-    $('status').textContent='正在请求上期所 · '+tried+'/'+jobs.length;
-    await Promise.all(jobs.slice(i,i+4).map(download));
-    if(tried>=8 && added===0)break;
-  }
-  const saved=save();refresh();
-  $('status').textContent='联网更新取得 '+added+' 天。'+(failures?' '+failures+' 次请求未取得完整榜单（网络、浏览器跨域限制、休市或未披露）。':'')+(!saved&&added?' 本次数据未能写入浏览器缓存。':'')+(added===0&&failures?' 可用“导入上期所文件”加载原始日榜文件。':'');
-  $('sync').disabled=false;
-};
+setupContracts();
 refresh();
 </script>
 </body>
