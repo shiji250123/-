@@ -20,7 +20,7 @@
 <section class="tools" aria-label="合约与日期">
 <label>品种 <select id="product"></select></label><label>合约月份 <input id="month" type="month"></label>
 <label>回放日期 <select id="date"></select></label><button id="prev" aria-label="前一收录日">‹</button><button id="next" aria-label="后一收录日">›</button>
-<input class="range-control" id="slider" type="range" min="0" aria-label="拖动回放日期">
+<button type="button" id="playback" aria-pressed="false" title="每 1.6 秒播放一天">▶ 自动播放</button><input class="range-control" id="slider" type="range" min="0" aria-label="拖动回放日期">
 <label>查榜截止日 <input id="queryDate" type="date"></label><button id="network" type="button">联网更新榜单</button><span class="sub" id="coverage"></span><p class="status" role="status" id="status"></p>
 </section>
 <p id="empty" class="panel gap" hidden>此合约暂无已收录数据。切换合约后会自动联网查榜，也可以调整截止日后重试。</p>
@@ -111,6 +111,8 @@ function refreshPicker(){
   $('month').value='20'+active.slice(-4,-2)+'-'+active.slice(-2);
 }
 function openContract(prefer){
+  stopReplay();
+  $('playback').disabled=(book()?.size??0)<2;
   dates=[...(book()?.keys()??[])].sort();
   index=dates.includes(prefer)?dates.indexOf(prefer):Math.max(0,dates.length-1);
   $('date').innerHTML=dates.map(d=>'<option>'+d+'</option>').join('');
@@ -378,9 +380,35 @@ function selectDay(i){
   if(!dates.length)return;
   index=Math.max(0,Math.min(dates.length-1,i));render();
 }
-$('date').onchange=()=>selectDay(dates.indexOf($('date').value));
-$('slider').oninput=()=>selectDay(Number($('slider').value));
-$('prev').onclick=()=>selectDay(index-1);$('next').onclick=()=>selectDay(index+1);
+let replayTimer=null;
+function stopReplay(){
+  clearInterval(replayTimer);
+  replayTimer=null;
+  $('playback').textContent='▶ 自动播放';
+  $('playback').setAttribute('aria-pressed','false');
+}
+function chooseDay(i){stopReplay();selectDay(i)}
+$('playback').onclick=()=>{
+  if(replayTimer!==null){stopReplay();return}
+  if(dates.length<2)return;
+  if(index===dates.length-1)selectDay(0);
+  $('playback').textContent='暂停';
+  $('playback').setAttribute('aria-pressed','true');
+  replayTimer=setInterval(()=>{
+    selectDay(index+1);
+    if(index===dates.length-1)stopReplay();
+  },1600);
+};
+$('date').onchange=()=>chooseDay(dates.indexOf($('date').value));
+$('slider').oninput=()=>chooseDay(Number($('slider').value));
+$('prev').onclick=()=>chooseDay(index-1);$('next').onclick=()=>chooseDay(index+1);
+document.addEventListener('keydown',event=>{
+  if(!dates.length||$('detail').open||event.defaultPrevented||event.altKey||event.ctrlKey||event.metaKey||event.shiftKey)return;
+  if(event.key!=='ArrowLeft'&&event.key!=='ArrowRight')return;
+  if(event.target!==$('slider')&&event.target.closest?.('input,select,textarea,[contenteditable]'))return;
+  event.preventDefault();
+  chooseDay(index+(event.key==='ArrowLeft'?-1:1));
+});
 $('kind').onclick=e=>{const k=e.target.closest('[data-kind]')?.dataset.kind;if(k){kind=k;render();$('kind').querySelector('[aria-pressed=true]')?.focus({preventScroll:true})}};
 $('pie').onclick=e=>{
   const side=e.target.closest('[data-pie]')?.dataset.pie;
@@ -389,7 +417,7 @@ $('pie').onclick=e=>{
 $('bySize').onclick=()=>{mode='size';render()};$('byDelta').onclick=()=>{mode='delta';render()};
 $('historyMetric').onchange=showTrend;
 $('historySpan').onchange=render;
-$('chart').onclick=e=>{const d=e.target.dataset.day;if(d)selectDay(dates.indexOf(d))};
+$('chart').onclick=e=>{const d=e.target.dataset.day;if(d)chooseDay(dates.indexOf(d))};
 $('bars').onclick=e=>{const b=e.target.closest('[data-seat]');if(b)openSeat(b.dataset.seat,b)};
 $('close').onclick=()=>$('detail').close();
 $('detail').onclose=()=>opener?.focus({preventScroll:true});
