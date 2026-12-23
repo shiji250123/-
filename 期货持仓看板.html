@@ -182,15 +182,15 @@ function lineAxes({left,right,top,bottom,series,x,y,scale,ratio=false,compact=fa
     (ref==null?'':'<path class="chart-reference" d="M'+left+' '+y(ref)+' H'+right+'"/>')+
     svgText(left,top-5,ratio?'多空比':'手')+cols+(!compact?svgText((left+right)/2,bottom+27,'交易日','middle'):'');
 }
-function lineBody(series,keys,x,y,colors,{interactive=false,radius=2.6}={}){
+function lineBody(series,keys,x,y,colors,{interactive=false,radius=2.6,dailyChange=false}={}){
   return keys.map(key=>series.map((row,i)=>{
     const v=row[key];
     if(v==null)return '';
     const previous=series[i-1]?.[key],color=colors[key];
     const path=previous==null?'':'<path d="M'+x(i-1)+' '+y(previous)+' L'+x(i)+' '+y(v)+'" stroke="'+color+'" stroke-width="2" fill="none"/>';
     const label=key==='ratio'?'多空手数比':meta[key]?.[0]??'净仓';
-    const qty=key==='ratio'?v.toFixed(4):fmt(v)+' 手';
-    return path+'<circle cx="'+x(i)+'" cy="'+y(v)+'" r="'+radius+'" fill="'+color+'"'+(interactive?' data-day="'+row.date+'"':'')+'><title>'+row.date+' · '+label+' '+qty+'</title></circle>';
+    const qty=key==='ratio'?v.toFixed(4):(dailyChange?sign(v):fmt(v))+' 手';
+    return path+'<circle cx="'+x(i)+'" cy="'+y(v)+'" r="'+radius+'" fill="'+(dailyChange?deltaColor(v):color)+'"'+(interactive?' data-day="'+row.date+'"':'')+'><title>'+row.date+' · '+label+' '+qty+'</title></circle>';
   }).join('')).join('');
 }
 function spark(series,keys,large=false){
@@ -202,7 +202,7 @@ function spark(series,keys,large=false){
   const x=i=>series.length===1?(left+right)/2:left+i/(series.length-1)*(right-left);
   const y=v=>bottom-(v-scale.lo)/(scale.hi-scale.lo)*(bottom-top);
   const axes=lineAxes({left,right,top,bottom,series,x,y,scale,compact:!large,ref:keys.includes('net')||mode==='delta'?0:null});
-  const traces=lineBody(series,keys,x,y,lineColors,{radius:large?2.8:2.1});
+  const traces=lineBody(series,keys,x,y,lineColors,{radius:large?2.8:2.1,dailyChange:mode==='delta'});
   return '<svg class="spark '+(large?'spark-large':'')+'" viewBox="0 0 '+width+' '+height+'" role="img" aria-label="'+esc(keys.map(key=>meta[key][0]).join('与')+'走势，横轴日期，纵轴手数')+'">'+axes+traces+'</svg>';
 }
 
@@ -323,12 +323,13 @@ function showPie(day){
 }
 function showTrend(){
   const range=summaryWindow(),which=$('historyMetric').value;
-  const series=range.map(date=>({date,...totals(book().get(date))}));
+  const dailyChange=mode==='delta'&&which!=='ratio';
+  const series=dailyChange?makeSeries(range):range.map(date=>({date,...totals(book().get(date))}));
   const keys=which==='dual'?['long','short']:[which];
   const colors={...lineColors,ratio:'#735199'};
   const data=series.flatMap(row=>keys.map(key=>row[key])).filter(v=>v!=null);
   $('trendHint').textContent=which==='ratio'?'多空手数比等于多单 ÷ 空单，虚线 1 表示两边一样多。':
-    which==='dual'?'红线为多单前 20，蓝线为空单前 20。悬停看精确手数。':'悬停查看日期和手数。缺榜日期不画点。';
+    dailyChange?'日增减：正数红点，负数绿点，零值灰点。':which==='dual'?'红线为多单前 20，蓝线为空单前 20。悬停看精确手数。':'悬停查看日期和手数。缺榜日期不画点。';
   $('rangeNote').textContent=range[0]+' 至 '+range.at(-1)+' · '+range.length+' 个已收录日';
   if(!data.length){$('chart').innerHTML='<p class="gap">这个区间没有足够的数据。</p>';return}
   const left=55,right=739,top=19,bottom=184;
@@ -336,8 +337,8 @@ function showTrend(){
   const scale=axisScale(data,{zero:!ratio,anchor:ratio?1:null,intervals:5});
   const x=i=>series.length===1?(left+right)/2:left+i/(series.length-1)*(right-left);
   const y=v=>bottom-(v-scale.lo)/(scale.hi-scale.lo)*(bottom-top);
-  const axes=lineAxes({left,right,top,bottom,series,x,y,scale,ratio,ref:ratio?1:which==='net'?0:null});
-  const graph=lineBody(series,keys,x,y,colors,{interactive:true,radius:series.length>30?2.3:4});
+  const axes=lineAxes({left,right,top,bottom,series,x,y,scale,ratio,ref:ratio?1:(dailyChange||which==='net')?0:null});
+  const graph=lineBody(series,keys,x,y,colors,{interactive:true,radius:series.length>30?2.3:4,dailyChange});
   $('chart').innerHTML='<svg class="trend-svg axis-trend" viewBox="0 0 760 218" role="img" aria-label="'+esc($('trendHint').textContent)+'">'+axes+graph+'</svg>';
 }
 
@@ -349,6 +350,7 @@ function table(rows,label){
 function showDetails(day){
   $('allData').innerHTML=Object.keys(meta).map(key=>'<details class="more"><summary>'+meta[key][0]+' · '+rowsFor(day,key).length+' 条</summary>'+table(rowsFor(day,key),meta[key][0])+'</details>').join('');
 }
+function deltaColor(value){return value>0?'#d40000':value<0?'#167247':'#8898a8'}
 const changeNumber=value=>value>0?'<span class="change-up">'+sign(value)+'</span>':value<0?'<span class="change-down">'+sign(value)+'</span>':sign(value);
 function openSeat(name,button){
   opener=button;
