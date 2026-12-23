@@ -12,6 +12,74 @@
 dialog{width:min(850px,calc(100% - 24px));max-height:calc(100% - 24px);padding:0;border:1px solid var(--line);border-radius:16px;background:white;color:var(--ink);box-shadow:0 22px 85px #15263d45}dialog::backdrop{background:#20354f55}.detail-shell{padding:20px}.detail-head{align-items:flex-start}.detail-head h2{margin:3px 0 4px;font-size:25px}.history{display:flex;gap:8px;overflow-x:auto;padding:9px 3px 12px;margin-top:8px;scroll-padding:3px}.history-day{flex:0 0 111px;display:block}.history-day[aria-pressed=true]{border:2px solid #587fa1;background:#eef6fc}.history-day .towerbox{--tower-height:110px}.history-day time{font-size:12px}.readout{border-top:1px solid var(--line);padding-top:12px}.readout-head{flex-wrap:wrap}.readout-head span{font-size:12px;color:var(--muted)}.figures{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:9px}.figure{border:1px solid var(--line);border-radius:9px;padding:6px 9px}.figure strong,.figure small{display:block;font-variant-numeric:tabular-nums}.figure strong{font-size:18px}.figure small{color:var(--muted)}.figure.blue-label strong{color:var(--blue)}.figure.orange-label strong{color:var(--orange)}.plain-button{margin-top:10px}
 @media(max-width:1050px){.tiles{grid-template-columns:repeat(6,minmax(0,1fr))}}@media(max-width:760px){main{padding:15px 12px 24px}.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}.field{padding:12px}.playback{grid-template-columns:1fr auto;gap:9px}.scrubber{grid-column:1/-1}}@media(max-width:470px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.seat{padding:6px 3px}.seat-name{font-size:11px}.tower{width:23px}.signals .signal{width:23px}.figures{grid-template-columns:repeat(2,minmax(0,1fr))}.detail-shell{padding:12px}.legend{gap:6px 9px}.market,.eyebrow{font-size:11px}.mark{width:38px;height:40px;padding-bottom:7px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
 .kpi-band{background:#fff;border:1px solid var(--line);border-radius:13px;margin:0 0 13px;padding:11px 13px}.kpi-head,.field-tools,.detail-tools,.period{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px}.kpi-head{justify-content:space-between}.kpi-head h2{font-size:16px}.kpi-head p,.kpi-note,.cohort p,.field-tools label,.period label,.detail-tools label{font-size:12px;color:var(--muted)}.brief{margin:7px 0 9px;color:#243d56;font-size:13px}.kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}.kpi{padding:6px 8px;background:#f6f9fc;border:1px solid #e8eff5;border-radius:7px;min-width:0}.kpi span,.kpi small,.kpi strong{display:block}.kpi span,.kpi small{font-size:11px;color:var(--muted)}.kpi strong{font-size:15px;font-variant-numeric:tabular-nums}.cohort{margin-top:7px;color:#425d75;font-size:12px}.cohort summary{font-weight:650}.cohort p{margin-top:4px}.kpi-note{margin-top:5px}.field-tools{margin-top:10px;padding-top:9px;border-top:1px solid #ebf0f4}.field-tools label,.period label,.detail-tools label{display:flex;gap:4px;align-items:center}.field-tools input[type=checkbox]{accent-color:#225e8b}.field-tools input[type=number]{width:58px}.field-tools select,.field-tools input[type=number],.period select,.detail-tools select,.transport select{border:1px solid var(--line);border-radius:7px;padding:4px;color:var(--ink);background:#fff;font:inherit}.period{margin:8px 0 2px}.period[hidden]{display:none}.field-empty{font-size:13px;color:var(--muted);padding:14px 4px}.field-empty[hidden],.seat[hidden],.period[hidden]{display:none}.seat.alert{border-color:#327aab;box-shadow:inset 0 0 0 1px #327aab;background:#f2f8fd}.tiles.highlight .seat:not(.alert){filter:saturate(.52);background:#fcfdfe}.tiles.highlight .seat:not(.alert):hover,.tiles.highlight .seat:not(.alert):focus-visible{filter:none}.seat-role{display:block;line-height:1.2;color:#536a81;font-size:10px;min-height:12px}.seat-role:empty{display:none}.seat-heading{display:flex;justify-content:center;align-items:center;gap:4px}.seat-heading .seat-name{text-overflow:ellipsis}.signal.turn{background:#f5ecff;border-radius:4px;color:#673e91}.seat-volume{position:relative;overflow:visible}.seat-volume i{position:absolute;left:0;top:0}.seat-volume .efficiency-mark{position:absolute;top:-2px;width:2px;height:7px;background:#304b63}.seat-volume .efficiency-mark[hidden]{display:none}.seat-volume i:not(.efficiency-mark){background:var(--turnover-color,#8498aa)}.return-hint{color:var(--muted);font-size:12px;text-align:right}.price-note{font-size:11px;color:#344e67}.date-line{flex-wrap:wrap}.detail-tools{margin-top:8px}.history-day.net-day .towerbox,.history-day.net-day .signals,.history-day.net-day .seat-volume{display:none}.zero-plot{display:block;width:100%;height:110px}.net-up{fill:#b8542c}.net-down{fill:#2b79b9}.net-missing{fill:none;stroke:#8ca0b2;stroke-dasharray:3 2}.figure{min-width:0}.figure small{overflow-wrap:anywhere}#intervalInfo{color:var(--muted);font-size:12px}.ratio-note{color:var(--muted);font-size:12px;margin-top:6px}.return-hint[hidden],.price-note[hidden]{display:none}@media(max-width:1060px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:520px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.playback{grid-template-columns:1fr}.scrubber{grid-column:auto}.transport{flex-wrap:wrap}.return-hint{text-align:left}.seat-heading{display:block}.price-note{flex-basis:100%}}
+
+.kpi-head h2{font-size:18px}.model-overview{display:grid;grid-template-columns:1.15fr repeat(3,1fr) .96fr;gap:8px}
+.model-card{border:1px solid #e0e8ef;border-radius:11px;padding:8px 10px 9px;text-align:left;min-width:0;background:#fafcfe;color:var(--ink)}
+.model-card:hover{background:#f0f6fb;border-color:#90aeca}.model-card strong{font-size:12px;display:block;white-space:normal}
+.overview-skyline{height:49px;display:flex;justify-content:center;align-items:flex-end;gap:19px;border-bottom:1px solid #ccd9e4;margin:7px auto 3px;background:repeating-linear-gradient(to top,transparent 0 15px,#edf2f6 15px 16px)}
+.overview-skyline .overview-tower{width:29px}.overview-sides{display:flex;justify-content:space-around;gap:2px;font-size:10px;white-space:nowrap}.blue-text{color:#215b89}.orange-text{color:#9a4726}
+.overview-missing,.model-unavailable,.model-caption{font-size:11px;color:var(--muted)}.model-unavailable{min-height:65px;display:grid;place-items:center}
+.net-track{position:relative;display:block;height:13px;background:linear-gradient(90deg,#d5e8f8 0%,#edf4fa 49%,#faeee7 51%,#f7dfd0 100%);border-radius:4px;margin:8px 2px 3px}
+.net-center,.net-active,.net-previous,.previous-pin{position:absolute;transform:translateX(-50%);display:block}
+.net-center{height:100%;width:1px;left:50%;background:#8c9eaf}
+.net-active{width:9px;height:9px;top:2px;border-radius:2px;transform:translateX(-50%) rotate(45deg);border:1px solid #fff}
+.net-active.blue{background:#2b79b9}.net-active.orange{background:#b8542c}.net-previous{top:1px;height:11px;width:2px;background:#536d84}
+.net-caption{font-size:10px;color:#455d73}.share-stack{margin-top:3px}.share-row{display:grid;grid-template-columns:13px 1fr;align-items:center;gap:4px;color:var(--muted);font-size:10px;line-height:1.35}
+.overview-track{display:block;height:5px;position:relative;background:#e6edf3;border-radius:2px}.overview-track b{display:block;height:100%;border-radius:2px;background:#7a96ad}
+.overview-track.blue b{background:#75acd5}.overview-track.orange b{background:#dc946f}.previous-pin{top:-2px;height:9px;width:1.5px;background:#3a546c}
+.overview-track.no-model{background:repeating-linear-gradient(135deg,#f2f6f8 0 3px,#cedce6 3px 4px)}
+.volume-stage{display:grid;align-items:center;height:47px;padding:3px 4px}.volume-track{height:10px;background:#e1e9f0}.volume-track b{background:linear-gradient(#9aafc0,#677f94)}.volume-track .previous-pin{height:14px}
+.model-caption{margin:4px 2px}.kpi-keys{color:var(--muted);font-size:11px;margin-top:5px}.overview-details{margin-top:6px}.overview-details summary{font-size:12px;font-weight:650;color:#425d75}.overview-details .kpis{margin-top:5px}
+@media(max-width:940px){.model-overview{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:500px){.model-overview{grid-template-columns:repeat(2,minmax(0,1fr))}.model-card{padding:7px 8px}.model-card:first-child{grid-column:1/-1}}
+
+/* BEGIN GENERATED BLOCK MATERIALS */
+.tower.short{
+  --brick-base-face:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2036%2012%22%3E%0A%20%20%20%20%20%20%3Cdefs%3E%3ClinearGradient%20id%3D%22front%22%20x2%3D%220%22%20y2%3D%221%22%20gradientUnits%3D%22objectBoundingBox%22%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20stop-color%3D%22%23d9ecfa%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%238ebddd%22%2F%3E%0A%20%20%20%20%20%20%3C%2FlinearGradient%3E%3C%2Fdefs%3E%0A%20%20%20%20%20%20%3Cpath%20fill%3D%22url%28%23front%29%22%20d%3D%22M0%200H27V12H0Z%22%2F%3E%0A%20%20%20%20%20%20%3Cpath%20fill%3D%22%236498c0%22%20d%3D%22M27%200H36V12H27Z%22%2F%3E%0A%20%20%20%20%20%20%3Cpath%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.65%22%20d%3D%22M.5%2011.5V.5H26.5%22%2F%3E%0A%20%20%20%20%20%20%3Cpath%20fill%3D%22none%22%20stroke%3D%22%2325435b%22%20stroke-opacity%3D%22.3%22%20d%3D%22M0%2011.5H27L36%208%22%2F%3E%0A%20%20%20%20%20%20%3Cpath%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.23%22%20d%3D%22M27%2010.5L36%207%22%2F%3E%0A%20%20%20%20%3C%2Fsvg%3E");
+  --brick-base-cap:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2036%2013%22%3E%0A%20%20%20%20%20%20%3Cpath%20d%3D%22M0%2011L9%205H36L27%2011V13H0Z%22%20fill%3D%22%238ebddd%22%2F%3E%0A%20%20%20%20%20%20%3Cpath%20d%3D%22M27%2011L36%205V7L27%2013Z%22%20fill%3D%22%236498c0%22%2F%3E%0A%20%20%20%20%20%20%3Cpath%20d%3D%22M0%2011L9%205H36L27%2011Z%22%20fill%3D%22%23eaf7ff%22%20stroke%3D%22%238ebddd%22%20stroke-width%3D%22.55%22%2F%3E%0A%20%20%20%20%20%20%3Cellipse%20cx%3D%2213%22%20cy%3D%227.3%22%20rx%3D%224%22%20ry%3D%221.9%22%20fill%3D%22%236498c0%22%2F%3E%0A%20%20%20%20%20%20%3Cellipse%20cx%3D%2224%22%20cy%3D%227.3%22%20rx%3D%224%22%20ry%3D%221.9%22%20fill%3D%22%236498c0%22%2F%3E%0A%20%20%20%20%20%20%3Cellipse%20cx%3D%2213%22%20cy%3D%226.3%22%20rx%3D%224%22%20ry%3D%221.9%22%20fill%3D%22%23b7dcf4%22%20stroke%3D%22%23d9ecfa%22%20stroke-width%3D%22.55%22%2F%3E%0A%20%20%20%20%20%20%3Cellipse%20cx%3D%2224%22%20cy%3D%226.3%22%20rx%3D%224%22%20ry%3D%221.9%22%20fill%3D%22%23b7dcf4%22%20stroke%3D%22%23d9ecfa%22%20stroke-width%3D%22.55%22%2F%3E%0A%20%20%20%20%3C%2Fsvg%3E");
+  --brick-gain-face:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2036%2012%22%3E%0A%20%20%20%20%20%20%3Cdefs%3E%3ClinearGradient%20id%3D%22front%22%20x2%3D%220%22%20y2%3D%221%22%20gradientUnits%3D%22objectBoundingBox%22%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20stop-color%3D%22%237cbbec%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%233982ba%22%2F%3E%0A%20%20%20%20%20%20%3C%2FlinearGradient%3E%3C%2Fdefs%3E%0A%20%20%20%20%20%20%3Cpath%20fill%3D%22url%28%23front%29%22%20d%3D%22M0%200H27V12H0Z%22%2F%3E%0A%20%20%20%20%20%20%3Cpath%20fill%3D%22%23286494%22%20d%3D%22M27%200H36V12H27Z%22%2F%3E%0A%20%20%20%20%20%20%3Cpath%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.65%22%20d%3D%22M.5%2011.5V.5H26.5%22%2F%3E%0A%20%20%20%20%20%20%3Cpath%20fill%3D%22none%22%20stroke%3D%22%2325435b%22%20stroke-opacity%3D%22.3%22%20d%3D%22M0%2011.5H27L36%208%22%2F%3E%0A%20%20%20%20%20%20%3Cpath%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.23%22%20d%3D%22M27%2010.5L36%207%22%2F%3E%0A%20%20%20%20%3C%2Fsvg%3E");
+  --brick-gain-cap:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2036%2013%22%3E%0A%20%20%20%20%20%20%3Cpath%20d%3D%22M0%2011L9%205H36L27%2011V13H0Z%22%20fill%3D%22%233982ba%22%2F%3E%0A%20%20%20%20%20%20%3Cpath%20d%3D%22M27%2011L36%205V7L27%2013Z%22%20fill%3D%22%23286494%22%2F%3E%0A%20%20%20%20%20%20%3Cpath%20d%3D%22M0%2011L9%205H36L27%2011Z%22%20fill%3D%22%23a7dafa%22%20stroke%3D%22%233982ba%22%20stroke-width%3D%22.55%22%2F%3E%0A%20%20%20%20%20%20%3Cellipse%20cx%3D%2213%22%20cy%3D%227.3%22%20rx%3D%224%22%20ry%3D%221.9%22%20fill%3D%22%23286494%22%2F%3E%0A%20%20%20%20%20%20%3Cellipse%20cx%3D%2224%22%20cy%3D%227.3%22%20rx%3D%224%22%20ry%3D%221.9%22%20fill%3D%22%23286494%22%2F%3E%0A%20%20%20%20%20%20%3Cellipse%20cx%3D%2213%22%20cy%3D%226.3%22%20rx%3D%224%22%20ry%3D%221.9%22%20fill%3D%22%2365a9dd%22%20stroke%3D%22%237cbbec%22%20stroke-width%3D%22.55%22%2F%3E%0A%20%20%20%20%20%20%3Cellipse%20cx%3D%2224%22%20cy%3D%226.3%22%20rx%3D%224%22%20ry%3D%221.9%22%20fill%3D%22%2365a9dd%22%20stroke%3D%22%237cbbec%22%20stroke-width%3D%22.55%22%2F%3E%0A%20%20%20%20%3C%2Fsvg%3E");
+}
+.tower.long{
+  --brick-base-face:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2036%2012%22%3E%0A%20%20%20%20%20%20%3Cdefs%3E%3ClinearGradient%20id%3D%22front%22%20x2%3D%220%22%20y2%3D%221%22%20gradientUnits%3D%22objectBoundingBox%22%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20stop-color%3D%22%23ffeadb%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23e9af89%22%2F%3E%0A%20%20%20%20%20%20%3C%2FlinearGradient%3E%3C%2Fdefs%3E%0A%20%20%20%20%20%20%3Cpath%20fill%3D%22url%28%23front%29%22%20d%3D%22M0%200H27V12H0Z%22%2F%3E%0A%20%20%20%20%20%20%3Cpath%20fill%3D%22%23c8835d%22%20d%3D%22M27%200H36V12H27Z%22%2F%3E%0A%20%20%20%20%20%20%3Cpath%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.65%22%20d%3D%22M.5%2011.5V.5H26.5%22%2F%3E%0A%20%20%20%20%20%20%3Cpath%20fill%3D%22none%22%20stroke%3D%22%2325435b%22%20stroke-opacity%3D%22.3%22%20d%3D%22M0%2011.5H27L36%208%22%2F%3E%0A%20%20%20%20%20%20%3Cpath%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.23%22%20d%3D%22M27%2010.5L36%207%22%2F%3E%0A%20%20%20%20%3C%2Fsvg%3E");
+  --brick-base-cap:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2036%2013%22%3E%0A%20%20%20%20%20%20%3Cpath%20d%3D%22M0%2011L9%205H36L27%2011V13H0Z%22%20fill%3D%22%23e9af89%22%2F%3E%0A%20%20%20%20%20%20%3Cpath%20d%3D%22M27%2011L36%205V7L27%2013Z%22%20fill%3D%22%23c8835d%22%2F%3E%0A%20%20%20%20%20%20%3Cpath%20d%3D%22M0%2011L9%205H36L27%2011Z%22%20fill%3D%22%23fff3e8%22%20stroke%3D%22%23e9af89%22%20stroke-width%3D%22.55%22%2F%3E%0A%20%20%20%20%20%20%3Cellipse%20cx%3D%2213%22%20cy%3D%227.3%22%20rx%3D%224%22%20ry%3D%221.9%22%20fill%3D%22%23c8835d%22%2F%3E%0A%20%20%20%20%20%20%3Cellipse%20cx%3D%2224%22%20cy%3D%227.3%22%20rx%3D%224%22%20ry%3D%221.9%22%20fill%3D%22%23c8835d%22%2F%3E%0A%20%20%20%20%20%20%3Cellipse%20cx%3D%2213%22%20cy%3D%226.3%22%20rx%3D%224%22%20ry%3D%221.9%22%20fill%3D%22%23f3c8a6%22%20stroke%3D%22%23ffeadb%22%20stroke-width%3D%22.55%22%2F%3E%0A%20%20%20%20%20%20%3Cellipse%20cx%3D%2224%22%20cy%3D%226.3%22%20rx%3D%224%22%20ry%3D%221.9%22%20fill%3D%22%23f3c8a6%22%20stroke%3D%22%23ffeadb%22%20stroke-width%3D%22.55%22%2F%3E%0A%20%20%20%20%3C%2Fsvg%3E");
+  --brick-gain-face:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2036%2012%22%3E%0A%20%20%20%20%20%20%3Cdefs%3E%3ClinearGradient%20id%3D%22front%22%20x2%3D%220%22%20y2%3D%221%22%20gradientUnits%3D%22objectBoundingBox%22%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20stop-color%3D%22%23ffc29b%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23d67f51%22%2F%3E%0A%20%20%20%20%20%20%3C%2FlinearGradient%3E%3C%2Fdefs%3E%0A%20%20%20%20%20%20%3Cpath%20fill%3D%22url%28%23front%29%22%20d%3D%22M0%200H27V12H0Z%22%2F%3E%0A%20%20%20%20%20%20%3Cpath%20fill%3D%22%23a75030%22%20d%3D%22M27%200H36V12H27Z%22%2F%3E%0A%20%20%20%20%20%20%3Cpath%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.65%22%20d%3D%22M.5%2011.5V.5H26.5%22%2F%3E%0A%20%20%20%20%20%20%3Cpath%20fill%3D%22none%22%20stroke%3D%22%2325435b%22%20stroke-opacity%3D%22.3%22%20d%3D%22M0%2011.5H27L36%208%22%2F%3E%0A%20%20%20%20%20%20%3Cpath%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.23%22%20d%3D%22M27%2010.5L36%207%22%2F%3E%0A%20%20%20%20%3C%2Fsvg%3E");
+  --brick-gain-cap:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2036%2013%22%3E%0A%20%20%20%20%20%20%3Cpath%20d%3D%22M0%2011L9%205H36L27%2011V13H0Z%22%20fill%3D%22%23d67f51%22%2F%3E%0A%20%20%20%20%20%20%3Cpath%20d%3D%22M27%2011L36%205V7L27%2013Z%22%20fill%3D%22%23a75030%22%2F%3E%0A%20%20%20%20%20%20%3Cpath%20d%3D%22M0%2011L9%205H36L27%2011Z%22%20fill%3D%22%23ffd9bd%22%20stroke%3D%22%23d67f51%22%20stroke-width%3D%22.55%22%2F%3E%0A%20%20%20%20%20%20%3Cellipse%20cx%3D%2213%22%20cy%3D%227.3%22%20rx%3D%224%22%20ry%3D%221.9%22%20fill%3D%22%23a75030%22%2F%3E%0A%20%20%20%20%20%20%3Cellipse%20cx%3D%2224%22%20cy%3D%227.3%22%20rx%3D%224%22%20ry%3D%221.9%22%20fill%3D%22%23a75030%22%2F%3E%0A%20%20%20%20%20%20%3Cellipse%20cx%3D%2213%22%20cy%3D%226.3%22%20rx%3D%224%22%20ry%3D%221.9%22%20fill%3D%22%23f6a879%22%20stroke%3D%22%23ffc29b%22%20stroke-width%3D%22.55%22%2F%3E%0A%20%20%20%20%20%20%3Cellipse%20cx%3D%2224%22%20cy%3D%226.3%22%20rx%3D%224%22%20ry%3D%221.9%22%20fill%3D%22%23f6a879%22%20stroke%3D%22%23ffc29b%22%20stroke-width%3D%22.55%22%2F%3E%0A%20%20%20%20%3C%2Fsvg%3E");
+}
+.towerbox {
+  background:repeating-linear-gradient(to top,transparent 0 19px,#ecf1f6 19px 20px);
+  border-bottom-color:#b7c8d6;
+}
+.tower .stock,.tower.add .delta {
+  border:0;
+  border-radius:0;
+  background:var(--brick-base-face) left bottom / 100% 12px repeat-y;
+  box-shadow:2px 1px 4px #24496224;
+}
+.tower .stock::before,.tower.add .delta::before {
+  content:"";
+  position:absolute;
+  width:100%;
+  height:10px;
+  left:0;
+  top:-9px;
+  background:var(--brick-base-cap) bottom / 100% 100% no-repeat;
+}
+.tower.add .stock::before,.tower:not(.has-stock):not(.overview-tower) .stock::before {display:none}
+.tower:not(.has-stock):not(.overview-tower) .stock {box-shadow:none}
+.tower.add .delta {
+  background-image:var(--brick-gain-face);
+}
+.tower.add .delta::before {
+  background-image:var(--brick-gain-cap);
+}
+.tower.cut .delta {
+  background:repeating-linear-gradient(135deg,#ffffff80 0 3px,color-mix(in srgb,var(--strong) 31%,transparent) 3px 5px);
+  box-shadow:none;
+}
+.seat {
+  background:linear-gradient(#fff,#f8fbfd);
+}
+/* END GENERATED BLOCK MATERIALS */
 </style>
 </head>
 <body>
@@ -33,7 +101,10 @@ dialog{width:min(850px,calc(100% - 24px));max-height:calc(100% - 24px);padding:0
 
   <section class="kpi-band" aria-label="市场数据概览">
     <div class="kpi-head"><h2>榜单概览</h2><span id="delivery" class="return-hint"></span></div>
-    <p id="brief" class="brief"></p><div id="kpis" class="kpis"></div>
+    <p id="brief" class="brief"></p>
+    <div id="kpiModels" class="model-overview"></div>
+    <p class="kpi-keys">菱形标当前多空差，竖细线标上一收录日。短横条显示各侧集中的程度。点任意模型可看手数。</p>
+    <details id="kpiExact" class="overview-details"><summary>查看榜单手数和门槛</summary><div id="kpis" class="kpis"></div><p id="priceExact" class="kpi-note" hidden></p></details>
     <details class="cohort"><summary>同口径增减与进出榜</summary><div id="cohort"></div></details>
     <p class="kpi-note">净仓差是对应多榜合计减空榜合计。集中度优先以合约单边总持仓为分母，缺少时以同侧前 20 持仓为分母。分母口径一致时才比较百分点变化。</p>
   </section>
@@ -256,6 +327,7 @@ const pct = (value,scale) => (Math.max(0,value)/scale*100).toFixed(4)+'%';
 function setTower(tower,signal,pair,scale,run){
   tower.classList.toggle('is-missing',!pair);
   const [value,delta]=pair??[0,0];
+  tower.classList.toggle('has-stock',value>0);
   tower.classList.toggle('add',Boolean(pair&&delta>0));
   tower.classList.toggle('cut',Boolean(pair&&delta<0));
   tower.style.setProperty('--height',pct(value,scale));
@@ -318,19 +390,83 @@ const dateTextSignal = (pair,mode) => {
 function kpi(label,value,sub){
   return '<div class="kpi"><span>'+label+'</span><strong>'+value+'</strong><small>'+sub+'</small></div>';
 }
+function comparativeModel(day,previous,lr,sr,vr){
+  const complete=rows=>rows.length===20;
+  const l=complete(lr)?[total(lr),total(lr,1)]:null;
+  const s=complete(sr)?[total(sr),total(sr,1)]:null;
+  const scale=Math.max(1,...dates.flatMap(date=>{
+    const entry=archive.get(date);
+    return [ranked(entry.long),ranked(entry.short)].filter(complete).flatMap(rows=>{
+      const value=total(rows);
+      return [value,value-total(rows,1)];
+    });
+  }));
+  const stock=(pair,side)=>{
+    if(!pair)return '<span class="overview-missing">未收录</span>';
+    const [value,delta]=pair;
+    const base=value-delta;
+    const height=pct(value,scale),prior=pct(base,scale);
+    return '<span class="overview-tower tower '+side+(delta>0?' add':delta<0?' cut':'')+'" style="--height:'+height+';--previous:'+prior+'"><i class="stock"></i><i class="delta"></i></span>';
+  };
+  const movement=pair=>!pair?'未披露':pair[1]>0?'▲ 增仓':pair[1]<0?'▼ 减仓':'— 持平';
+  const bookModel='<div class="overview-skyline" aria-hidden="true">'+stock(s,'short')+stock(l,'long')+'</div><div class="overview-sides"><span class="blue-text">空单 · '+movement(s)+'</span><span class="orange-text">多单 · '+movement(l)+'</span></div>';
+  const stats=[5,10,20].map(k=>[k,topStats(day,k),topStats(previous,k)]);
+  const netScale=Math.max(1,...dates.flatMap(date=>[5,10,20].map(k=>Math.abs(topStats(archive.get(date),k)?.net??0))));
+  const buildBars=(current,prior)=>{
+    const center=50+current.net/netScale*46;
+    const priorPoint=prior?50+prior.net/netScale*46:null;
+    const share=(value,before,color,label)=>{
+      if(value===null)return '<div class="share-row"><span>'+label+'</span><i class="overview-track no-model"></i></div>';
+      const edge=before==null?'':'<em class="previous-pin" style="left:'+pct(before,1)+'"></em>';
+      return '<div class="share-row"><span>'+label+'</span><i class="overview-track '+color+'"><b style="width:'+pct(Math.min(1,value),1)+'"></b>'+edge+'</i></div>';
+    };
+    const sharePrior=prior?.market===current.market?prior:null;
+    return '<div class="net-track" aria-hidden="true"><i class="net-center"></i>'+
+      (priorPoint==null?'':'<i class="net-previous" style="left:'+priorPoint+'%"></i>')+
+      '<i class="net-active '+(current.net<0?'blue':'orange')+'" style="left:'+center+'%"></i></div>'+
+      '<div class="net-caption">'+(current.net<0?'空单更多':current.net>0?'多单更多':'多空持平')+'</div>'+
+      '<div class="share-stack">'+share(current.shortShare,sharePrior?.shortShare,'blue','空')+share(current.longShare,sharePrior?.longShare,'orange','多')+'</div>';
+  };
+  const volume=currentVolume(day,vr);
+  const previousVolume=previous?currentVolume(previous,ranked(previous.volume)):null;
+  const volumeBase=volume&&previousVolume&&volume.market===previousVolume.market?previousVolume.value:null;
+  const volumeCeiling=Math.max(1,...dates.map(date=>{
+    const item=archive.get(date);
+    const value=currentVolume(item,ranked(item.volume));
+    return value?.market===volume?.market?value?.value??0:0;
+  }));
+  const volumeBody=volume?'<div class="volume-stage" aria-hidden="true"><i class="overview-track volume-track"><b style="width:'+pct(volume.value,volumeCeiling)+'"></b>'+
+    (volumeBase==null?'':'<em class="previous-pin" style="left:'+pct(volumeBase,volumeCeiling)+'"></em>')+'</i></div><p class="model-caption">'+(volumeBase==null?'缺少同口径前日成交':volume.value>volumeBase?'成交比上一收录日活跃':volume.value<volumeBase?'成交比上一收录日减少':'成交与上一收录日相同')+'</p>':'<div class="model-unavailable">该日未收录</div>';
+  const card=(title,body,description)=>'<button type="button" class="model-card" data-open-kpis aria-label="'+title+'，'+description+'，查看精确数据"><strong>'+title+'</strong>'+body+'</button>';
+  const parts=[card('前二十席 · 多空仓位',bookModel,(l&&s?(l[0]>s[0]?'多单榜更高':l[0]<s[0]?'空单榜更高':'多空持平'):'缺少完整榜单'))];
+  for(const [k,current,prior] of stats){
+    const word={5:'前五席',10:'前十席',20:'前二十席'}[k];
+    parts.push(card(word+' · 净仓与集中度',current?buildBars(current,prior):'<div class="model-unavailable">该日数据不足</div>',
+      current?(current.net>0?'多单更多':current.net<0?'空单更多':'多空持平'):'数据不足'));
+  }
+  parts.push(card(volume?.market?'合约总成交':'席位榜成交',volumeBody,volume?'已收录':'未收录'));
+  $('kpiModels').innerHTML=parts.join('');
+}
+function currentVolume(day,rows){
+  if(day.totalVolume!=null)return {value:day.totalVolume,market:true};
+  return rows.length===20?{value:total(rows),market:false}:null;
+}
+
 function summarize(day,lr,sr){
   const parts=[];
   if(lr.length===20&&sr.length===20){
     const l=total(lr,1),s=total(sr,1);
-    parts.push(l===s?'多空榜披露的增减手数相同':'榜单披露多单'+signed(l)+'手、空单'+signed(s)+'手，'+(l>s?'多单数值更高':'空单数值更高'));
+    const change=(n,side)=>side+(n>0?'在增加':n<0?'在减少':'保持不变');
+    parts.push(l===s?(l>0?'多空榜等量增加':l<0?'多空榜等量减少':'多空榜持仓都持平'):
+      l>=0&&s>=0?((l>s?'多单':'空单')+'榜增加更多'):l<=0&&s<=0?((l<s?'多单':'空单')+'榜减少更多'):change(l,'多单榜')+'，'+change(s,'空单榜'));
   }
   const moves=['long','short'].flatMap(side=>ranked(day[side]).map(([name,pair])=>({name,side,delta:pair[1]})));
   for(const sign of [1,-1]){
     const top=moves.filter(x=>Math.sign(x.delta)===sign).sort((a,b)=>Math.abs(b.delta)-Math.abs(a.delta))[0];
-    if(top)parts.push((sign>0?'增仓':'减仓')+'最多的是'+top.name+'的'+(top.side==='long'?'多单':'空单')+'（'+fmt(Math.abs(top.delta))+'手）');
+    if(top)parts.push((sign>0?'增仓':'减仓')+'最多的是'+top.name+'的'+(top.side==='long'?'多单':'空单'));
   }
   const active=ranked(day.volume).slice(0,10).map(([name])=>[name,activity(day,name)]).find(([,a])=>a&&a.efficiency<=.05);
-  if(active)parts.push(active[0]+'成交居前，双侧持仓合计变动仅占其成交 '+percent(active[1].efficiency));
+  if(active)parts.push(active[0]+'成交居前，双侧合计仓位变化较小');
   return parts.length?parts.join('。')+'。':'该日资料不足，无法生成持仓速读。';
 }
 function updateKpis(day){
@@ -349,6 +485,7 @@ function updateKpis(day){
   const v=day.totalVolume!=null?kpi('当日合约总成交量',fmt(day.totalVolume)+' 手',vr.length===20?'另列成交榜前 20 合计 '+fmt(total(vr)):'成交席位榜未收录'):
     kpi('当日合约总成交量','未收录',vr.length===20?'成交榜前 20 合计 '+fmt(total(vr))+' 手':'成交席位榜未收录');
   $('kpis').innerHTML=[...summaries,...individual,v].join('');
+  comparativeModel(day,prev,lr,sr,vr);
   put($('brief'),summarize(day,lr,sr));
   $('cohort').innerHTML=comparisons.map((compare,i)=>{
     const side=i===0?'多单榜':'空单榜';
@@ -358,8 +495,17 @@ function updateKpis(day){
   }).join('')+'<p>名单更替项是进榜者当期持仓减出榜者前期持仓。未上榜一侧的真实仓位未知。</p>';
   const price=$('price');
   price.hidden=day.close==null&&day.changePct==null;
-  put(price,[day.close!=null?'收盘 '+fmt(day.close):'',day.changePct!=null?'涨跌 '+signed(day.changePct)+'%':'',quadrant(day,prev,comparisons)].filter(Boolean).join(' · '));
-  put($('delivery'),deliveryText(day.date));
+  const movement=day.changePct==null?'':day.changePct>0?'收盘上涨':day.changePct<0?'收盘下跌':'收盘持平';
+  const phase=quadrant(day,prev,comparisons);
+  const exact=[day.close!=null?'收盘 '+fmt(day.close):'',day.changePct!=null?'涨跌 '+signed(day.changePct)+'%':'',phase].filter(Boolean).join(' · ');
+  put(price,phase||movement||(day.close!=null?'已收录收盘价':''));
+  put($('priceExact'),exact);
+  $('priceExact').hidden=!exact;
+  price.title=exact;
+  const delivery=deliveryText(day.date);
+  const deliveryNode=$('delivery');
+  put(deliveryNode,delivery.includes('临近')?'临近交割月':delivery.startsWith('距')?'尚未进入交割月':delivery);
+  deliveryNode.title=delivery;
 }
 function deliveryText(date){
   const [year,month,day]=date.split('-').map(Number);
@@ -481,6 +627,13 @@ function startPlayback(){
   timer=setInterval(()=>{jump(index+1);if(index===dates.length-1)stop()},1400/Number($('speed').value));
 }
 function setupControls(){
+  $('kpiModels').onclick=event=>{
+    if(!event.target.closest('[data-open-kpis]'))return;
+    const details=$('kpiExact');
+    details.open=true;
+    details.querySelector('summary').focus({preventScroll:true});
+    details.scrollIntoView({block:'nearest'});
+  };
   $('play').onclick=startPlayback;
   $('speed').onchange=()=>{if(timer){stop();startPlayback()}};
   for(const id of ['sort','filter','metric','highlight','threshold'])$(id).onchange=()=>render();
