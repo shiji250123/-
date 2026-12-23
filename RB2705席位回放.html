@@ -86,12 +86,12 @@ dialog{width:min(850px,calc(100% - 24px));max-height:calc(100% - 24px);padding:0
 <body>
 <main>
   <header class="masthead">
-    <div class="identity"><span class="mark" aria-hidden="true"><i></i><i></i></span><div><span id="marketLabel" class="market">上海期货交易所 · RB2705</span><h1 id="heading">螺纹钢席位积木场</h1></div></div>
+    <div class="identity"><span class="mark" aria-hidden="true"><i></i><i></i></span><div><span id="marketLabel" class="market">国内期货 · RB2705</span><h1 id="heading">螺纹钢席位积木场</h1></div></div>
     <details class="data-menu"><summary>数据</summary><div><button id="sync">联网更新</button><button id="import">导入日榜 / 备份</button><button id="export">导出已收录 JSON</button><input id="files" type="file" accept=".dat,.json" multiple hidden></div></details>
   </header>
 
   <section class="contract-picker" aria-label="选择品种和合约"><label>品种 <select id="product"></select></label><label>合约月份 <input type="month" id="month"></label><label>榜单日期 <input type="date" id="lookupDate"></label><button id="fetchDay" type="button">现场查榜</button><p id="lookupStatus" class="lookup-status" role="status"></p></section>
-  <p id="noContractData" class="no-contract-data" hidden>当前合约没有已收录榜单。可用「现场查榜」或导入上期所日榜文件。部分月份未挂牌，或合约未达到排名披露条件。</p>
+  <p id="noContractData" class="no-contract-data" hidden>当前合约没有已收录榜单。可用「现场查榜」或导入对应合约的备份。部分月份未挂牌，或合约未达到排名披露条件。跨交易所联网需从桌面的启动脚本打开。</p>
   <section data-needs-data class="playback" aria-label="日期回放">
     <div class="intro"><div class="eyebrow">日期回放</div><div class="date-line"><time id="dayLabel"></time><span id="coverage"></span><span id="price" class="price-note" hidden></span></div></div>
     <div class="transport">
@@ -280,7 +280,19 @@ function quadrant(day,previous,comparisons){
 
 const $ = id => document.getElementById(id);
 const sides = bookSides;
-const products={RB:'螺纹钢',HC:'热轧卷板',WR:'线材',SS:'不锈钢',CU:'铜',AL:'铝',ZN:'锌',PB:'铅',NI:'镍',SN:'锡',AU:'黄金',AG:'白银',FU:'燃料油',BU:'石油沥青',RU:'天然橡胶',SP:'纸浆',AO:'氧化铝',BR:'丁二烯橡胶',AD:'铸造铝合金',OP:'胶版印刷纸'};
+const catalogue={
+  shfe:{RB:'螺纹钢',HC:'热轧卷板',WR:'线材',SS:'不锈钢',CU:'铜',AL:'铝',ZN:'锌',PB:'铅',NI:'镍',SN:'锡',AU:'黄金',AG:'白银',FU:'燃料油',BU:'石油沥青',RU:'天然橡胶',SP:'纸浆',AO:'氧化铝',BR:'丁二烯橡胶',AD:'铸造铝合金',OP:'胶版印刷纸',CM:'瓦楞原纸'},
+  ine:{SC:'原油',NR:'20号胶',LU:'低硫燃料油',BC:'国际铜',EC:'集运指数（欧线）'},
+  dce:{C:'玉米',CS:'玉米淀粉',A:'豆一',B:'豆二',M:'豆粕',Y:'豆油',P:'棕榈油',FB:'纤维板',BB:'胶合板',JD:'鸡蛋',L:'聚乙烯',V:'PVC',PP:'聚丙烯',J:'焦炭',JM:'焦煤',I:'铁矿石',EG:'乙二醇',RR:'粳米',EB:'苯乙烯',PG:'液化石油气',LH:'生猪',LG:'原木',BZ:'纯苯'},
+  czce:{WH:'强麦',PM:'普麦',CF:'棉花',SR:'白糖',TA:'PTA',OI:'菜籽油',RI:'早籼稻',MA:'甲醇',ME:'甲醇（旧代码）',FG:'玻璃',RS:'油菜籽',RM:'菜籽粕',ZC:'动力煤',JR:'粳稻',LR:'晚籼稻',SF:'硅铁',SM:'锰硅',WT:'硬麦',TC:'动力煤（旧代码）',GN:'绿豆',RO:'菜籽油（旧代码）',ER:'早籼稻（旧代码）',SRX:'白糖（历史代码）',SRY:'白糖（历史代码）',WSX:'强麦（历史代码）',WSY:'强麦（历史代码）',CY:'棉纱',AP:'苹果',UR:'尿素',CJ:'红枣',SA:'纯碱',PK:'花生',PF:'短纤',PX:'对二甲苯',SH:'烧碱',PR:'瓶片',PL:'丙烯'},
+  cffex:{IF:'沪深300股指',IH:'上证50股指',IC:'中证500股指',IM:'中证1000股指',T:'十年期国债',TF:'五年期国债',TS:'二年期国债',TL:'三十年期国债'},
+  gfex:{SI:'工业硅',LC:'碳酸锂',PS:'多晶硅',PT:'铂',PD:'钯',LI:'氢氧化锂'}
+};
+const exchangeNames={shfe:'上期所',ine:'上海国际能源交易中心',dce:'大商所',czce:'郑商所',cffex:'中金所',gfex:'广期所'};
+const products=Object.assign({},...Object.values(catalogue));
+const exchangeByProduct=Object.fromEntries(Object.entries(catalogue).flatMap(([exchange,book])=>Object.keys(book).map(code=>[code,exchange])));
+const exchangeFor=code=>exchangeByProduct[code.replace(/\d+$/,'')];
+const sourceFor=code=>exchangeNames[exchangeFor(code)]+' · 日度排名';
 let contract='RB2705', archive, generation=0;
 const contractKey=()=>contract==='RB2705'?'rb2705-ranked-days-v1':'shfe-ranked-days-v1:'+contract;
 function loadContract(){
@@ -303,7 +315,7 @@ function selectContract(){
   contract=code;
   $('mode').value='daily';
   loadContract();
-  put($('marketLabel'),'上海期货交易所 · '+code);
+  put($('marketLabel'),'国内期货 · '+code);
   put($('heading'),products[$('product').value]+'席位积木场');
   document.title=$('heading').textContent+' · '+code;
   $('sync').disabled=false;
@@ -313,26 +325,33 @@ function selectContract(){
 }
 async function fetchRanks(quick=false){
   const request=++generation, code=contract, jobs=[];
+  const exchange=exchangeFor(code);
   const target=$('lookupDate').value;
   if(!validDate(target)){put($('lookupStatus'),'请选择有效的榜单日期。');return}
   stop();$('sync').disabled=true;
   const viaProxy=['127.0.0.1','localhost'].includes(location.hostname);
+  if(!viaProxy&&!['shfe','ine'].includes(exchange)){
+    $('sync').disabled=false;
+    put($('lookupStatus'),'请从桌面项目运行「打开席位回放.cmd」，再查询 '+code+' 的'+exchangeNames[exchange]+'榜单。');
+    return;
+  }
   const end=dateMs(target);
   const windowDays=quick?12:90;
   for(let offset=0;offset<windowDays;offset++){
     const day=new Date(end-offset*86400000);
     if(day.getUTCDay()===0||day.getUTCDay()===6)continue;
     const key=day.toISOString().slice(0,10);
-    if(archive.get(key)?.source!=='上期所 · 日度排名')jobs.push(key);
+    if(archive.get(key)?.source!==sourceFor(code))jobs.push(key);
   }
-  let added=0, missing=0, failures=0;
+  let added=0, missing=0, failures=0, unavailable=false;
   async function download(key){
     const suffix=key.replaceAll('-','');
-    const url=viaProxy?'/api/rank/'+suffix:'https://www.shfe.com.cn/data/tradedata/future/dailydata/pm'+suffix+'.dat';
+    const url=viaProxy?'/api/rank/'+exchange+'/'+code+'/'+suffix:'https://www.shfe.com.cn/data/tradedata/future/dailydata/pm'+suffix+'.dat';
     try{
-      const response=await fetch(url,{signal:AbortSignal.timeout(8000)});
+      const response=await fetch(url,{signal:AbortSignal.timeout(viaProxy?22000:8000)});
       if(request!==generation)return;
       if(response.status===404){missing++;return}
+      if(response.status===503){unavailable=true;return}
       if(!response.ok)throw Error('HTTP '+response.status);
       const data=await response.json();
       if(request!==generation)return;
@@ -349,6 +368,7 @@ async function fetchRanks(quick=false){
       put($('lookupStatus'),'正在查询 '+code+' · '+jobs[i]);
       await Promise.all(jobs.slice(i,i+3).map(download));
       if(request!==generation)return;
+      if(unavailable)break;
       if(quick&&added>0){save();refresh();break}
       if(failures>=6&&added===0&&missing===0)break;
     }
@@ -356,12 +376,12 @@ async function fetchRanks(quick=false){
     const saved=save();
     refresh();
     const offline=failures&&!viaProxy?'。若浏览器拦截跨域请求，可运行本地启动脚本后重试':'';
-    put($('lookupStatus'),code+' · 新收录 '+added+' 天'+(missing?' · '+missing+' 日无该合约排名':'')+
+    put($('lookupStatus'),code+' · '+exchangeNames[exchange]+' · '+(unavailable?'缺少跨交易所取数依赖，请用启动脚本完成安装。':'')+'新收录 '+added+' 天'+(missing?' · '+missing+' 日无该合约排名':'')+
       (failures?' · '+failures+' 次请求失败':'')+(!jobs.length?' · 所选区间已收录':'')+(!saved&&added?' · 浏览器缓存不可用，请导出备份':'')+offline+'。');
   }finally{if(request===generation)$('sync').disabled=false}
 }
 function setupContracts(){
-  $('product').innerHTML=Object.entries(products).map(([code,name])=>'<option value="'+code+'">'+name+' · '+code+'</option>').join('');
+  $('product').innerHTML=Object.entries(products).sort((a,b)=>a[1].localeCompare(b[1],'zh-CN')).map(([code,name])=>'<option value="'+code+'">'+name+' · '+code+'</option>').join('');
   $('product').value='RB';
   $('month').value='2027-05';
   $('lookupDate').value=shanghaiDate();
@@ -885,7 +905,7 @@ function audit() {
 function parse(document,date){
   const rows=document.o_cursor??document.o_curinstrument;
   if(!Array.isArray(rows))throw Error('无法识别上期所榜单');
-  const day={date,source:'上期所 · 日度排名',long:Object.create(null),short:Object.create(null),volume:Object.create(null),net:{}};
+  const day={date,source:sourceFor(contract),long:Object.create(null),short:Object.create(null),volume:Object.create(null),net:{}};
   const fields=[
     ['volume','PARTICIPANTABBR1','CJ1','CJ1_CHG'],
     ['long','PARTICIPANTABBR2','CJ2','CJ2_CHG'],
@@ -904,7 +924,7 @@ function parse(document,date){
     }
   }
   if(!bookSides.some(side=>Object.keys(day[side]).length))throw Error('该日没有可用的 '+contract+' 排名');
-  if(!bookSides.every(side=>Object.keys(day[side]).length===20))day.source='上期所 · 日度排名（部分字段）';
+  if(!bookSides.every(side=>Object.keys(day[side]).length===20))day.source=sourceFor(contract)+'（部分字段）';
   if(contract==='RB2705'&&date===seed[1].date)day.net=seed[1].net;
   for(const key of marketFields)if(document.market?.[key]!=null||document[key]!=null)day[key]=document.market?.[key]??document[key];
   return normalizeDay(day);
@@ -935,6 +955,7 @@ function importArchive(payload,name){
   if(payload?.schema==='rb2705-seat-archive')throw Error('备份合约或格式不匹配，请先选对应合约');
   const match=/^pm(\d{4})(\d{2})(\d{2})(?:\s*(?:\(\s*\d+\s*\)|（\s*\d+\s*）|[-_. ]+[^.]+))*\.(?:dat|json)$/i.exec(name);
   if(!match)throw Error('请导入备份 JSON 或 pmYYYYMMDD.dat（日榜副本也可）');
+  if(!['shfe','ine'].includes(exchangeFor(contract))&&payload.exchange!==exchangeFor(contract))throw Error('其他交易所请导入该合约的 JSON 备份');
   const day=parse(payload,match.slice(1,4).join('-'));
   // A partial exchange file must not discard a complete side already in the archive.
   const existing=archive.get(day.date);
