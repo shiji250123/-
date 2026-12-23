@@ -13,9 +13,9 @@
 <label>品种 <select id="product"></select></label><label>合约月份 <input id="month" type="month"></label>
 <label>回放日期 <select id="date"></select></label><button id="prev" aria-label="前一收录日">‹</button><button id="next" aria-label="后一收录日">›</button>
 <input class="range-control" id="slider" type="range" min="0" aria-label="拖动回放日期">
-<span class="sub" id="coverage"></span><p class="status" role="status" id="status"></p>
+<label>查榜截止日 <input id="queryDate" type="date"></label><button id="network" type="button">联网更新榜单</button><span class="sub" id="coverage"></span><p class="status" role="status" id="status"></p>
 </section>
-<p id="empty" class="panel gap" hidden>此合约暂无数据。可以导入其他合约的 CSV 或 JSON 榜单，格式见页面底部。</p>
+<p id="empty" class="panel gap" hidden>此合约暂无已收录数据。切换合约后会自动联网查榜，也可以调整截止日后重试。</p>
 <div id="body">
 <div id="kpis" class="kpis"></div><p id="brief" class="brief"></p>
 <section class="panel" aria-labelledby="rankHeading"><div class="section-head"><div><h2 id="rankHeading">哪个席位手数最多？</h2><p class="subnote">条越长手数越多。点任何一行，查看该席位手数和日增减。</p></div><div id="kind" class="group" aria-label="切换榜单"></div></div>
@@ -23,7 +23,7 @@
 <section class="panel"><div class="section-head"><div><h2>最近怎么变？</h2><p id="trendHint" class="subnote"></p></div><div class="group"><select id="historyMetric" aria-label="历史指标"><option value="ratio">多空手数比</option><option value="dual">多空持仓对比</option><option value="net">榜单净仓</option><option value="volume">成交榜合计</option></select><select id="historySpan" aria-label="历史范围"><option value="10">近 10 个收录日</option><option value="30">近 30 个收录日</option><option value="all">全部已收录</option></select></div></div>
 <div id="chart"></div><p class="caption" id="rangeNote"></p></section>
 <details class="panel"><summary>当天完整数据</summary><div id="allData"></div><button id="export" class="more">导出当日 CSV</button></details>
-<details class="panel"><summary>来源、口径与导入格式</summary><p id="provenance" class="caption"></p><p class="caption">前 20 多单榜和前 20 空单榜分别排名。榜单净仓是两榜合计之差，不能当作全市场净仓。某席位漏一侧时，实际净仓保持未知。12 月 22 日的单侧净仓如出现在截图净榜，会明确标作截图口径。</p><p class="caption">历史缺失的席位成交和当日增减留空。截图趋势图未标数字的点，使用对应日期的公开日榜数据，均以榜单为准。</p><p class="caption">导入 CSV 支持「日期、合约、席位、指标、手数、日增减」各列，指标写多单、空单、成交或净持仓。也支持上一版网页导出的 JSON 备份。新合约导入后可直接选择。<button id="template">下载模板</button></p></details>
+<details class="panel"><summary>来源、口径与导入格式</summary><p id="provenance" class="caption"></p><p class="caption">前 20 多单榜和前 20 空单榜分别排名。榜单净仓是两榜合计之差，不能当作全市场净仓。某席位漏一侧时，实际净仓保持未知。12 月 22 日的单侧净仓如出现在截图净榜，会明确标作截图口径。</p><p class="caption">联网优先读取东方财富公开榜单，未取到时查奇货可查。缺失的席位成交和日增减留空。截图趋势图未标数字的点，使用对应日期的公开日榜数据，均以榜单为准。</p><p class="caption">导入 CSV 支持「日期、合约、席位、指标、手数、日增减」各列，指标写多单、空单、成交或净持仓。也支持上一版网页导出的 JSON 备份。新合约导入后可直接选择。<button id="template">下载模板</button></p></details>
 </div>
 </main>
 <dialog id="detail"><div class="section-head"><h2 id="seatTitle"></h2><button id="close" class="close" aria-label="关闭">×</button></div><div id="seatDetail"></div></dialog>
@@ -62,6 +62,9 @@ function accept(code,day){
   // 当日补传只更新确实存在的指标，避免删除此前完整的另一张榜单。
   const next=emptyDay(day.date,day.source);
   for(const key of Object.keys(meta))next[key]=day[key]?.length?day[key]:prior?.[key]??[];
+  if(prior&&prior.source!==day.source&&Object.keys(meta).some(key=>!day[key]?.length&&prior[key]?.length)){
+    next.source=[...new Set([...prior.source.split('；'),day.source])].join('；');
+  }
   if(prior?.shares&&Object.keys(meta).every(key=>!day[key]?.length))next.shares=prior.shares;
   putDay(code,next);userDays.set(code+':'+day.date,{code,day:next});
 }
@@ -131,6 +134,9 @@ function render(){
     const link=document.createElement('a');
     link.href='https://x.qhkch.com/variety/position?date='+day.date+'&code=rb2705&variety='+encodeURIComponent('螺纹钢');
     link.textContent='查看当天公开榜单';ref.append(link);
+  }
+  if(day.source.includes('东方财富')){
+    const link=document.createElement('a');link.href=eastURL(active,day.date);link.textContent='查看当天公开榜单数据';ref.append(link);
   }
 }
 function showComparison(day){
@@ -274,7 +280,8 @@ $('detail').onclose=()=>opener?.focus({preventScroll:true});
 $('product').onchange=$('month').onchange=()=>{
   const next=getActive();
   if(!codePattern.test(next)){$('status').textContent='请选择有效的合约月份。';return}
-  active=next;$('status').textContent='';openContract();
+  if(next===active)return;
+  controller?.abort();active=next;$('status').textContent='';openContract();updateOnline();
 };
 function download(name,rows){
   const content=rows.map(r=>r.map(v=>'"'+String(v??'').replaceAll('"','""')+'"').join(',')).join('\r\n');
@@ -288,6 +295,177 @@ $('export').onclick=()=>{
   download(active+'_'+day.date+'.csv',[columns,...out]);
 };
 $('template').onclick=()=>download('席位导入模板.csv',[columns]);
+
+const onlineSource='奇货可查 · 联网日榜';
+const endpoint='https://x.qhkch.com/variety/position';
+const eastEndpoint='https://datacenter-web.eastmoney.com/api/data/v1/get';
+const lowercaseCodes=new Set(['SC','NR','LU','BC','EC','SI','LC','PS','PT','PD','LI']);
+function eastURL(code,date){
+  const feedCode=lowercaseCodes.has(code.slice(0,-4))?code.toLowerCase():code;
+  const params=new URLSearchParams({reportName:'RPT_FUTU_DAILYPOSITION',columns:'ALL',
+    filter:'(SECURITY_CODE="'+feedCode+'")(TRADE_DATE=\''+date+'\')(TYPE="0")',
+    pageNumber:'1',pageSize:'100',source:'WEB',client:'WEB'});
+  return eastEndpoint+'?'+params;
+}
+function parseEast(payload,code,date){
+  const rows=payload?.result?.data;
+  if(payload?.success===false&&payload.result!=null)throw Error('东财未返回可用响应');
+  if(!Array.isArray(rows))return null;
+  const definitions={
+    volume:['VOLUMERANK','VOLUME','VOLUME_CHANGE'],
+    long:['LPRANK','LONG_POSITION','LP_CHANGE'],
+    short:['SPRANK','SHORT_POSITION','SP_CHANGE']
+  };
+  const book=emptyDay(date,'东方财富 · 联网日榜');
+  for(const [side,[rankKey,measureKey,deltaKey]] of Object.entries(definitions)){
+    const ranked=[];
+    for(const row of rows){
+      if(String(row.SECURITY_CODE).toUpperCase()!==code||String(row.TRADE_DATE).slice(0,10)!==date||String(row.TYPE)!=='0')continue;
+      const rank=number(row[rankKey]),value=number(row[measureKey]);
+      const name=String(row.MEMBER_NAME_ABBR??'').trim().replace(/[（(]代客[）)]$/,'');
+      if(!name||['合计','总计','全部'].includes(name)||!Number.isInteger(rank)||rank<1||rank>20||value==null||value<=0)continue;
+      ranked.push([rank,validRow(name,value,row[deltaKey],side)]);
+    }
+    ranked.sort((a,b)=>a[0]-b[0]);
+    for(const [,row] of ranked)addRow(book,side,row);
+  }
+  return ['long','short','volume'].some(side=>book[side].length)?book:null;
+}
+
+let controller=null;
+function localDate(){
+  return new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Shanghai'}).format(new Date());
+}
+function recentDates(end){
+  const time=new Date(end+'T00:00:00Z');
+  if(!datePattern.test(end)||Number.isNaN(time.valueOf())||time.toISOString().slice(0,10)!==end)return [];
+  const days=[];
+  for(let i=0;days.length<5;i++){
+    const date=new Date(time.valueOf()-i*86400000);
+    if(date.getUTCDay()!==0&&date.getUTCDay()!==6)days.push(date.toISOString().slice(0,10));
+  }
+  return days;
+}
+function getRankDocument(html){
+  const template=document.createElement('template');
+  // 模板内容保持惰性，只读取文本和已选合约，不执行远端脚本。
+  template.innerHTML=html;
+  return template.content;
+}
+function parseRank(html,code,date){
+  const doc=getRankDocument(html);
+  const dateInput=doc.querySelector('input#date');
+  const contract=doc.querySelector('#recentContracts option[selected]');
+  if(!dateInput||!contract)throw Error('数据源未返回可验证的榜单页面');
+  if(dateInput.getAttribute('value')!==date||contract.getAttribute('value')?.toUpperCase()!==code)return null;
+  const day=emptyDay(date,onlineSource);
+  for(const [side,id] of [['long','td-variety_position_buy'],['short','td-variety_position_ss']]){
+    const table=doc.querySelector('#'+id);
+    if(!table)continue;
+    const heading=table.querySelector('tr')?.textContent??'';
+    if(!heading.includes(contract.textContent.trim()))continue;
+    let summary=null;
+    for(const tr of table.querySelectorAll('tr')){
+      const cells=[...tr.children].filter(x=>x.tagName==='TD');
+      if(cells.length<3)continue;
+      const name=cells[0].textContent.trim();
+      const size=cells[1].textContent.trim(),delta=cells[2].textContent.trim();
+      if(name==='合计'){
+        summary=[number(size),number(delta)];
+        continue;
+      }
+      if(!cells[0].querySelector('a'))continue;
+      addRow(day,side,validRow(name,size,delta,side));
+    }
+    if(!day[side].length)continue;
+    if(day[side].length>20)throw Error('榜单名次数异常');
+    if(summary){
+      const sumSize=day[side].reduce((acc,row)=>acc+row[1],0);
+      const sumDelta=day[side].every(row=>row[2]!=null)?day[side].reduce((acc,row)=>acc+row[2],0):null;
+      if(summary[0]!==sumSize||(sumDelta!=null&&summary[1]!==sumDelta))throw Error('逐席位合计与公开榜单不符');
+    }
+  }
+  return day.long.length||day.short.length?day:null;
+}
+function queryURL(code,date){
+  const prefix=code.slice(0,-4),label=products[prefix]??prefix;
+  const kwargs=new URLSearchParams({date,code:code.toLowerCase(),variety:label.replace(/（.*?）/g,'')});
+  return endpoint+'?'+kwargs;
+}
+async function requestDay(code,date,signal){
+  let unavailable=false;
+  const get=async url=>fetch(url,{signal:AbortSignal.any([signal,AbortSignal.timeout(7000)]),credentials:'omit',cache:'no-cache'});
+  try{
+    const response=await get(eastURL(code,date));
+    if(!response.ok&&response.status!==404)throw Error('东方财富连接失败');
+    if(response.ok){
+      const data=await response.json();
+      const ranked=parseEast(data,code,date);
+      if(ranked)return ranked;
+    }
+  }catch{unavailable=true}
+  if(signal.aborted)return null;
+  try{
+    const response=await get(queryURL(code,date));
+    if(response.ok){
+      const parsed=parseRank(await response.text(),code,date);
+      if(parsed)return parsed;
+      if(!unavailable)return null;
+    }
+    if(response.status===404&&!unavailable)return null;
+    throw Error('公开榜单无法核实');
+  }catch(error){if(signal.aborted)return null;throw error}
+}
+async function updateOnline(){
+  controller?.abort();
+  const run=new AbortController();controller=run;
+  const code=active,days=recentDates($('queryDate').value);
+  if(!days.length){$('network').disabled=false;$('status').textContent='请选择有效的查询截止日。';return}
+  const firstView=current()?.date;
+  let requests=0,added=0,absent=0,errors=0,lastAuto=firstView;
+  $('network').disabled=true;
+  $('status').textContent='正在联网查询 '+code+' 的公开多空榜…';
+  function rerender(){
+    const selected=current()?.date;
+    const chosen=selected&&selected!==lastAuto?selected:undefined;
+    openContract(chosen);
+    lastAuto=current()?.date;
+  }
+  try{
+    for(let i=0;i<days.length;i+=2){
+      await Promise.all(days.slice(i,i+2).map(async date=>{
+        if(run.signal.aborted)return;
+        const old=archive.get(code)?.get(date);
+        if(old?.long.length===20&&old?.short.length===20&&old?.volume.length===20)return;
+        try{
+          requests++;
+          const day=await requestDay(code,date,run.signal);
+          if(run.signal.aborted||code!==active)return;
+          if(!day){absent++;return}
+          // 保留截图、手工导入和已核实的历史值，只补该日缺少的整个方向。
+          if(old?.long.length>=day.long.length)day.long=[];
+          if(old?.short.length>=day.short.length)day.short=[];
+          if(old?.volume.length>=day.volume.length)day.volume=[];
+          if(day.long.length||day.short.length||day.volume.length){accept(code,day);added++}
+        }catch{if(!run.signal.aborted)errors++}
+      }));
+      if(run.signal.aborted||code!==active)return;
+      if(added){save();rerender()}
+      $('status').textContent='已检查 '+Math.min(i+2,days.length)+' / '+days.length+' 个工作日 · 补入 '+added+' 天';
+    }
+    if(run.signal.aborted||code!==active)return;
+    rerender();
+    const saved=save();
+    $('status').textContent=code+' · '+(requests===0?'所选日期内的近期榜单已缓存。':'补入 '+added+' 天。')+
+      (absent?' '+absent+' 日未查到该合约榜单。':'')+(errors?' '+errors+' 日联网失败，可稍后重试。':'')+
+      (!saved&&added?' 本次结果未能写入浏览器缓存。':'')+(added?' 已保存公开榜单，缺失项留空。':'');
+  }finally{
+    if(controller===run){$('network').disabled=false;controller=null}
+  }
+}
+$('queryDate').value=localDate();
+$('queryDate').max=localDate();
+$('network').onclick=updateOnline;
 
 function csvCells(text){
   const rows=[], row=[];
@@ -372,7 +550,7 @@ $('files').onchange=async()=>{
     }catch(error){errors.push(file.name+'：'+error.message)}
   }
   $('files').value='';
-  if(last){active=last;refreshPicker();openContract()}
+  if(last){controller?.abort();active=last;refreshPicker();openContract()}
   const saved=save();
   $('status').textContent='已导入 '+added+' 个合约交易日。'+(!saved&&added?'本地缓存不可用，本次打开仍可查看。':'')+(errors.length?' '+errors.join('；'):'');
 };
