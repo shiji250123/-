@@ -81,6 +81,7 @@ dialog{width:min(850px,calc(100% - 24px));max-height:calc(100% - 24px);padding:0
 }
 /* END GENERATED BLOCK MATERIALS */
  .contract-picker{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:14px 0 10px;padding:10px 13px;background:white;border:1px solid var(--line);border-radius:12px}.contract-picker label{display:flex;align-items:center;gap:7px;font-size:13px}.contract-picker select,.contract-picker input,.contract-picker button{border:1px solid var(--line);border-radius:7px;background:white;color:var(--ink);padding:5px 7px;font:inherit}.contract-picker button{font-weight:650}.lookup-status{flex-basis:100%;font-size:12px;color:var(--muted)}[data-needs-data][hidden]{display:none!important}.no-contract-data{margin-top:13px;border:1px dashed #bdd0df;border-radius:12px;background:#fff;padding:24px;color:var(--muted)}
+.glyphs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}.glyph-card{min-width:0;text-align:left;background:#f9fbfd;border:1px solid #e1e9ef;border-radius:10px;color:var(--ink);padding:7px 9px}.glyph-card strong,.glyph-card small,.glyph-card span{display:block}.glyph-card strong{font-size:13px}.glyph-card small,.glyph-card span,.glyph-note{color:var(--muted);font-size:11px}.glyph-card svg{display:block;width:100%;height:65px}.glyph-bar{fill:#8ea2b3;opacity:.6}.glyph-bar.latest{opacity:1}.glyph-bar.long{fill:#dd8b5c}.glyph-bar.short{fill:#5a98c5}.glyph-seam{stroke:#fff;stroke-width:1;opacity:.8}.glyph-guide,.glyph-missing-mark{stroke:#8ca1b3;stroke-dasharray:3 2;fill:none}.ratio-dot{fill:#704e97;stroke:#fff;stroke-width:1}.ratio-line{fill:none;stroke:#704e97;stroke-width:2}.glyph-missing{height:65px;display:grid;place-items:center;color:var(--muted);font-size:12px}.glyph-note{margin:5px 0}.glyphs-sub{margin-top:9px}.prior-models{margin-top:5px}.prior-models .model-overview{margin-top:5px}@media(max-width:800px){.glyphs{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:470px){.glyphs{grid-template-columns:repeat(2,minmax(0,1fr))}.glyph-card:last-child{grid-column:1/-1}}
 </style>
 </head>
 <body>
@@ -105,9 +106,10 @@ dialog{width:min(850px,calc(100% - 24px));max-height:calc(100% - 24px);padding:0
   <section data-needs-data class="kpi-band" aria-label="市场数据概览">
     <div class="kpi-head"><h2>榜单概览</h2><span id="delivery" class="return-hint"></span></div>
     <p id="brief" class="brief"></p>
-    <div id="kpiModels" class="model-overview"></div>
+    <p id="glyphDates" class="glyph-note"></p><div id="marketGlyphs" class="glyphs"></div>
+    <details class="cohort prior-models"><summary>查看集中度和多空差模型</summary><div id="kpiModels" class="model-overview"></div></details>
     <p class="kpi-keys">菱形标当前多空差，竖细线标上一收录日。短横条显示各侧集中的程度。点任意模型可看手数。</p>
-    <details id="kpiExact" class="overview-details"><summary>查看榜单手数和门槛</summary><div id="kpis" class="kpis"></div><p id="priceExact" class="kpi-note" hidden></p></details>
+    <details id="kpiExact" class="overview-details"><summary>查看榜单手数和门槛</summary><div id="kpis" class="kpis"></div><p class="kpi-note">前二十席多空手数比（多单 ÷ 空单）</p><p id="ratioExact" class="kpi-note"></p><p id="priceExact" class="kpi-note" hidden></p></details>
     <details class="cohort"><summary>同口径增减与进出榜</summary><div id="cohort"></div></details>
     <p class="kpi-note">净仓差是对应多榜合计减空榜合计。集中度优先以合约单边总持仓为分母，缺少时以同侧前 20 持仓为分母。分母口径一致时才比较百分点变化。</p>
   </section>
@@ -133,7 +135,7 @@ dialog{width:min(850px,calc(100% - 24px));max-height:calc(100% - 24px);padding:0
   <article class="detail-shell">
     <header class="detail-head"><div><div class="eyebrow">单席位历史</div><h2 id="detailName"></h2><p>每组积木是一日。点其中一天，查看该日的精确手数。</p></div><button id="closeDetail" class="icon-button" aria-label="关闭详情" autofocus>×</button></header>
     <div class="detail-tools"><label>历史图 <select id="historyMode"><option value="towers">双塔积木</option><option value="net">零轴净仓柱</option></select></label><label>历史尺子 <select id="historyScale"><option value="global">全局统一尺子</option><option value="seat">单席位独立尺子</option></select></label><label>手动角色 <select id="role"><option value="">未标注</option><option>机构/外资</option><option>高频/量化</option><option>稳健/套保</option></select></label></div>
-    <div id="history" class="history"></div>
+    <div id="history" class="history"></div><div id="seatGlyphs" class="glyphs glyphs-sub"></div><p id="seatRatio" class="ratio-note"></p>
     <section class="readout" aria-labelledby="selectedDate"><div class="readout-head"><h3 id="selectedDate"></h3><span id="detailSource"></span></div><div id="figures" class="figures"></div><p id="netNote"></p><p id="rangeReadout" class="ratio-note" hidden></p><p id="ratios" class="ratio-note"></p><button id="goToField" class="plain-button">回到这一天的席位场 →</button></section>
   </article>
 </dialog>
@@ -497,6 +499,90 @@ const dateTextSignal = (pair,mode) => {
 function kpi(label,value,sub){
   return '<div class="kpi"><span>'+label+'</span><strong>'+value+'</strong><small>'+sub+'</small></div>';
 }
+const glyphSpecs=[
+  ['long','多单持仓','橙色积木高，表示多单多'],
+  ['short','空单持仓','蓝色积木高，表示空单多'],
+  ['net','净持仓','零线上方净多，下方净空'],
+  ['volume','成交量','灰色柱高，表示成交多'],
+  ['ratio','多空手数比','虚线代表多单和空单一样多']
+];
+function chartDays(through){
+  return dates.slice(Math.max(0,through-6),through+1).map(date=>archive.get(date));
+}
+function chartSeries(days,seat=''){
+  return days.map(day=>{
+    const longRank=ranked(day.long),shortRank=ranked(day.short);
+    const long=seat?day.long[seat]?.[0]:longRank.length===20?total(longRank):null;
+    const short=seat?day.short[seat]?.[0]:shortRank.length===20?total(shortRank):null;
+    const volume=seat?day.volume[seat]?.[0]:total(ranked(day.volume));
+    return {date:day.date,long,short,
+      net:long!=null&&short!=null?long-short:null,
+      volume:seat?volume??null:Object.keys(day.volume).length===20?volume:null,
+      ratio:long!=null&&short>0?long/short:null};
+  });
+}
+const svgFrame=shapes=>'<svg viewBox="0 0 170 72" aria-hidden="true" focusable="false">'+shapes+'</svg>';
+function glyphPlot(key,series,sharedScale){
+  const n=series.length, xs=i=>n===1?85:19+i*132/(n-1);
+  const raw=series.map(row=>row[key]);
+  const values=raw.filter(value=>value!=null);
+  if(!values.length)return '<div class="glyph-missing">未收录</div>';
+  const width=Math.min(22,106/n);
+  if(key==='ratio'){
+    const span=Math.max(.02,...values.map(v=>Math.abs(v-1)));
+    const y=v=>34-(v-1)/span*25;
+    const lines=raw.map((v,i)=>v!=null&&i>0&&raw[i-1]!=null?'<path d="M'+xs(i-1)+' '+y(raw[i-1])+' L'+xs(i)+' '+y(v)+'" class="ratio-line"/>':'').join('');
+    const dots=raw.map((v,i)=>v==null?'':'<circle cx="'+xs(i)+'" cy="'+y(v)+'" r="'+(i===n-1?4:3)+'" class="ratio-dot"/>').join('');
+    return svgFrame('<path d="M7 34 H164" class="glyph-guide"/>'+lines+dots);
+  }
+  const max=sharedScale??Math.max(1,...values.map(Math.abs));
+  const baseline=key==='net'?34:62;
+  const height=key==='net'?25:49;
+  const guide='<path d="M7 '+baseline+' H164" class="glyph-guide"/>';
+  const bars=raw.map((v,i)=>{
+    if(v==null)return '<path class="glyph-missing-mark" d="M'+(xs(i)-4)+' '+baseline+' h8"/>';
+    const h=Math.max(1,Math.abs(v)/max*height);
+    const y=v<0?baseline:baseline-h;
+    const cls=key==='net'?(v<0?'short':'long'):key;
+    const left=xs(i)-width/2;
+    const block=key==='long'||key==='short';
+    let seams='';
+    if(block)for(let mark=y+8;mark<y+h-1;mark+=8)seams+='<path class="glyph-seam" d="M'+left+' '+mark+' h'+width+'"/>';
+    return '<rect x="'+left+'" y="'+y+'" width="'+width+'" height="'+h+'" rx="'+(block?1:2)+'" class="glyph-bar '+cls+' '+(i===n-1?'latest':'')+'"/>'+seams;
+  }).join('');
+  return svgFrame(guide+bars);
+}
+function lastCaption(key,series){
+  const value=series.at(-1)?.[key];
+  if(value==null)return '当日未收录';
+  if(key==='net')return value>0?'最新为净多':value<0?'最新为净空':'最新多空持平';
+  if(key==='ratio')return value>1?'最新多单手数较多':value<1?'最新空单手数较多':'最新多空手数相同';
+  const preceding=series.at(-2)?.[key];
+  if(preceding==null)return '缺少上一日对照';
+  return value>preceding?'较上一收录日增加':value<preceding?'较上一收录日减少':'与上一收录日相同';
+}
+function glyphs(series,seat=''){
+  const sideCap=Math.max(1,...series.flatMap(row=>[row.long??0,row.short??0]));
+  const datesLabel=series.length>1?series[0].date.slice(5)+' → '+series.at(-1).date.slice(5):series.at(-1)?.date.slice(5)??'';
+  return glyphSpecs.map(([key,name,guide])=>{
+    const graph=glyphPlot(key,series,['long','short'].includes(key)?sideCap:null);
+    const label=(key==='volume'&&!seat?'前二十席成交量':name);
+    const caption=lastCaption(key,series);
+    const content='<strong>'+label+'</strong><small>'+guide+'</small>'+graph+'<span>'+caption+'</span>';
+    const props='class="glyph-card" aria-label="'+label+'，'+datesLabel+'，'+guide+'，'+caption+(seat?'':'，查看数字')+'"';
+    return seat?'<div '+props+'>'+content+'</div>':'<button type="button" data-glyph-exact '+props+'>'+content+'</button>';
+  }).join('');
+}
+function ratioExact(series){
+  return series.map(row=>row.date+' · '+(row.ratio==null?'未披露':row.ratio.toFixed(4)+' 倍')).join('　｜　');
+}
+function showMarketGlyphs(day){
+  const series=chartSeries(chartDays(dates.indexOf(day.date)));
+  $('marketGlyphs').innerHTML=glyphs(series);
+  put($('glyphDates'),series[0].date+' → '+series.at(-1).date+' · '+(series.length===1?'当前只有单日':'近 '+series.length+' 个收录日'));
+  put($('ratioExact'),ratioExact(series));
+}
+
 function comparativeModel(day,previous,lr,sr,vr){
   const complete=rows=>rows.length===20;
   const l=complete(lr)?[total(lr),total(lr,1)]:null;
@@ -593,6 +679,7 @@ function updateKpis(day){
     kpi('当日合约总成交量','未收录',vr.length===20?'成交榜前 20 合计 '+fmt(total(vr))+' 手':'成交席位榜未收录');
   $('kpis').innerHTML=[...summaries,...individual,v].join('');
   comparativeModel(day,prev,lr,sr,vr);
+  showMarketGlyphs(day);
   put($('brief'),summarize(day,lr,sr));
   $('cohort').innerHTML=comparisons.map((compare,i)=>{
     const side=i===0?'多单榜':'空单榜';
@@ -736,8 +823,8 @@ function startPlayback(){
   timer=setInterval(()=>{jump(index+1);if(index===dates.length-1)stop()},1400/Number($('speed').value));
 }
 function setupControls(){
-  $('kpiModels').onclick=event=>{
-    if(!event.target.closest('[data-open-kpis]'))return;
+  $('kpiModels').onclick=$('marketGlyphs').onclick=event=>{
+    if(!event.target.closest('[data-open-kpis],[data-glyph-exact]'))return;
     const details=$('kpiExact');
     details.open=true;
     details.querySelector('summary').focus({preventScroll:true});
@@ -807,6 +894,10 @@ function readout(){
     : reported ? '截图记录了净仓榜值。至少一侧没有上榜，无法独立核算两侧实际持仓差。'
     : '至少一侧没有上榜，无法计算两侧持仓的差。');
   extraReadout(day,name);
+  const seatSeries=chartSeries(chartDays(selectedIndex),name);
+  $('seatGlyphs').innerHTML=glyphs(seatSeries,name);
+  const ratio=seatSeries.at(-1)?.ratio;
+  put($('seatRatio'),ratio==null?'该日席位多空手数比未披露。':'该日席位多空手数比 '+ratio.toFixed(4)+' 倍。');
   for(const button of $('history').querySelectorAll('.history-day'))button.setAttribute('aria-pressed',String(Number(button.dataset.index)===selectedIndex));
 }
 function historyStock(name){
