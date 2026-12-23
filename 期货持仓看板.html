@@ -182,12 +182,21 @@ function lineAxes({left,right,top,bottom,series,x,y,scale,ratio=false,compact=fa
     (ref==null?'':'<path class="chart-reference" d="M'+left+' '+y(ref)+' H'+right+'"/>')+
     svgText(left,top-5,ratio?'多空比':'手')+cols+(!compact?svgText((left+right)/2,bottom+27,'交易日','middle'):'');
 }
+function trendSegment(x0,v0,x1,v1,y,color,dailyChange){
+  const stroke=(a,va,b,vb,ink)=>'<path d="M'+a+' '+y(va)+' L'+b+' '+y(vb)+'" stroke="'+ink+'" stroke-width="2" fill="none"/>';
+  if(!dailyChange)return stroke(x0,v0,x1,v1,color);
+  if((v0<0&&v1>0)||(v0>0&&v1<0)){
+    const cross=x0+(x1-x0)*(-v0/(v1-v0));
+    return stroke(x0,v0,cross,0,deltaColor(v0))+stroke(cross,0,x1,v1,deltaColor(v1));
+  }
+  return stroke(x0,v0,x1,v1,deltaColor(v0||v1));
+}
 function lineBody(series,keys,x,y,colors,{interactive=false,radius=2.6,dailyChange=false}={}){
   return keys.map(key=>series.map((row,i)=>{
     const v=row[key];
     if(v==null)return '';
     const previous=series[i-1]?.[key],color=colors[key];
-    const path=previous==null?'':'<path d="M'+x(i-1)+' '+y(previous)+' L'+x(i)+' '+y(v)+'" stroke="'+color+'" stroke-width="2" fill="none"/>';
+    const path=previous==null?'':trendSegment(x(i-1),previous,x(i),v,y,color,dailyChange);
     const label=key==='ratio'?'多空手数比':meta[key]?.[0]??'净仓';
     const qty=key==='ratio'?v.toFixed(4):(dailyChange?sign(v):fmt(v))+' 手';
     return path+'<circle cx="'+x(i)+'" cy="'+y(v)+'" r="'+radius+'" fill="'+(dailyChange?deltaColor(v):color)+'"'+(interactive?' data-day="'+row.date+'"':'')+'><title>'+row.date+' · '+label+' '+qty+'</title></circle>';
