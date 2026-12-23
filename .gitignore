@@ -1,2 +1,5 @@
 .market-deps/
+.venv/
+.rank-cache/
 __pycache__/
+*.pyc
