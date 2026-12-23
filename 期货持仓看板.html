@@ -12,6 +12,7 @@
 <style>
 .barlist:not(.compare){grid-template-columns:1fr}
 .change-up{color:#d40000;font-weight:650}.change-down{color:#167247;font-weight:650}
+.v-card.delta .chart-bar{fill:#d40000}.v-card.delta .chart-bar.negative{fill:#167247;opacity:1}
 </style>
 </head>
 <body><main>
@@ -290,7 +291,7 @@ function showBars(day){
     const value=field===1?qty:change;
     const w=value==null?0:Math.abs(value)/max*(signed?50:100);
     const start=signed?(value<0?50-w:50):0;
-    const fill=signed?(value<0?'#66a2ca':'#db795e'):color;
+    const fill=mode==='delta'?(value>0?'#d40000':value<0?'#167247':'#8898a8'):signed?(value<0?'#66a2ca':'#db795e'):color;
     return '<button class="bar-row" data-seat="'+esc(name)+'"><span class="row-title"><b>'+esc(name)+'</b><span>'+(value==null?'未披露':(mode==='delta'?changeNumber(value):signed?sign(value):fmt(value))+' 手')+'</span></span><div class="track rank-gridlines '+(signed?'is-signed':'')+'"><i style="width:'+w+'%;left:'+start+'%;background:'+fill+'"></i></div></button>';
   }).join(''):'<p class="gap">该日没有这张榜单。历史成交缺失时保持空白。</p>';
 }
