@@ -4,6 +4,7 @@
 <title>期货持仓看板</title>
 <style>
 :root{color-scheme:light;--paper:#fff;--bg:#f5f7fa;--ink:#19283c;--muted:#53667a;--line:#dce6ef;--red:#af4838;--red-fill:#db795e;--blue:#246a9d;--blue-fill:#66a2ca;--steel:#5e7588;--violet:#735199}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 "Microsoft YaHei UI","PingFang SC",system-ui,sans-serif}main{max-width:1260px;margin:auto;padding:28px 25px 38px}h1,h2,h3,p{margin:0}h1{font-size:clamp(24px,4vw,38px);letter-spacing:-.035em;line-height:1.18}h2{font-size:20px}h3{font-size:15px}.quiet,small{color:var(--muted)}button,select,input{font:inherit;color:inherit}button,select,input[type=month]{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 10px}button,summary{cursor:pointer}button:hover{border-color:#789bb9}button[aria-pressed=true]{background:#eaf4fc;border-color:#6699be;color:#184f79;font-weight:700}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid #3676a4;outline-offset:3px}a{color:#195d92}.head,.title,.tools,.section-head,.group,.row-title,.axis-key{display:flex;align-items:center;gap:9px}.head,.section-head,.row-title{justify-content:space-between}.head,.tools,.section-head,.group{flex-wrap:wrap}.title{gap:12px}.symbol{display:grid;place-items:center;background:#e4eef7;color:#214a70;border-radius:10px;width:50px;height:50px;font-weight:800;letter-spacing:.04em}.sub{font-size:12px;color:var(--muted)}.tools,.panel{border:1px solid var(--line);background:var(--paper);border-radius:13px;padding:13px}.tools{margin:18px 0 10px}.tools label{display:flex;align-items:center;gap:6px;font-size:13px}.tools .status{width:100%;font-size:12px;min-height:0;color:var(--muted)}.status:empty{display:none}.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0}.kpi{background:var(--paper);border:1px solid var(--line);border-radius:11px;padding:10px 12px}.kpi strong{display:block;font-size:clamp(17px,3vw,24px);line-height:1.25;font-variant-numeric:tabular-nums}.long{color:var(--red)}.short{color:var(--blue)}.net{color:var(--violet)}.volume{color:var(--steel)}.brief{padding:8px 10px;margin:0 0 10px;border-left:3px solid #608caf;background:#eaf2f9;color:#244561}.panel{margin-bottom:11px}.section-head{align-items:flex-start}.group{gap:5px}.group button{padding:5px 8px;font-size:12px}.subnote{margin-top:4px;color:var(--muted);font-size:12px}.overview{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(245px,1fr);gap:16px;align-items:start;margin-top:8px}.barlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 14px}.bar-row{border:0;border-bottom:1px solid #edf1f5;background:transparent;border-radius:0;text-align:left;padding:3px 0 5px;min-width:0;display:block;width:100%}.bar-row:hover{background:#f4f8fc}.row-title{font-size:12px;gap:4px}.row-title b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.row-title span{font-size:11px;white-space:nowrap;color:var(--muted)}.track{height:8px;background:#ebf0f5;border-radius:3px;position:relative;margin-top:4px}.track i{position:absolute;top:0;height:100%;border-radius:3px;min-width:0}.track.is-signed:before{content:"";position:absolute;left:50%;top:-1px;bottom:-1px;width:1px;background:#516c82;z-index:1}.side-panel{border:1px solid var(--line);border-radius:10px;padding:9px 11px;background:#f9fbfd}.donut{width:145px;height:145px;margin:10px auto 4px;display:grid;place-items:center;border-radius:50%}.donut-center{display:grid;place-items:center;text-align:center;border-radius:50%;width:90px;height:90px;background:#f9fbfd;font-weight:700;font-size:13px}.legend{display:grid;gap:3px;font-size:12px;margin-top:8px}.legend >div{display:flex;justify-content:space-between;gap:6px}.dot{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px}.axis-key span{color:var(--muted);font-size:11px}.trend-svg{display:block;width:100%;height:auto;min-height:170px;margin-top:5px;overflow:visible}.trend-svg text{fill:#526579;font-size:12px}.trend-svg [data-day]{cursor:pointer}.trend-svg:focus{outline:2px solid #3676a4}.gap{color:var(--muted);font-size:13px;padding:12px 0}.table-wrap{overflow:auto;margin-top:8px}table{border-collapse:collapse;width:100%;white-space:nowrap;font-variant-numeric:tabular-nums}th,td{padding:6px 8px;border-bottom:1px solid #e8eff5;text-align:right;font-size:12px}th:first-child,td:first-child{text-align:left}summary{font-weight:650}dialog{width:min(570px,calc(100% - 20px));border:1px solid var(--line);border-radius:13px;color:var(--ink);padding:18px}dialog::backdrop{background:#1c345055}dialog p{margin-top:8px}.close{font-size:16px}.more{margin-top:9px}.range-control{width:min(100%,300px);accent-color:#286e9f}.caption{margin:6px 0 9px;font-size:12px;color:var(--muted)}[hidden]{display:none!important}@media(max-width:720px){main{padding:15px 11px}.overview{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.tools label{max-width:100%}.barlist{gap:6px 8px}}@media(max-width:420px){.row-title{font-size:11px}.row-title span{font-size:10px}.section-head{align-items:flex-start}.symbol{height:40px;width:40px}}
+.barlist.compare{display:block}.compare-heading,.compare-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(90px,124px) minmax(0,1fr);gap:9px;align-items:center;width:100%;text-align:center}.compare-heading{font-size:12px;padding:3px 0 7px;color:var(--muted)}.compare-row{padding:4px 0 6px;border:0;border-bottom:1px solid #e8eff5;border-radius:0;background:#fff}.compare-row:hover{background:#f4f8fc}.compare-row strong{font-size:12px;overflow-wrap:anywhere}.compare-lane{display:block;min-width:0}.compare-number{display:block;font-size:11px;font-variant-numeric:tabular-nums}.compare-lane.short .compare-number{text-align:right}.compare-lane.long .compare-number{text-align:left}.compare-track{display:flex;height:8px;margin-top:2px;background:#eef2f6;border-radius:3px;overflow:hidden}.compare-lane.short .compare-track{justify-content:flex-end}.compare-track i{height:100%;border-radius:3px;background:var(--red-fill)}.compare-lane.short .compare-track i{background:var(--blue-fill)}.compare-track i.reduced{background:repeating-linear-gradient(135deg,currentColor 0 2px,transparent 2px 5px)}.compare-lane.absent .compare-track{background:repeating-linear-gradient(135deg,#eef2f6 0 4px,#e0e8ee 4px 5px)}.compare-lane.absent .compare-number{color:var(--muted);font-size:10px}.pie-choice{margin:5px 0}@media(max-width:470px){.compare-heading,.compare-row{grid-template-columns:minmax(0,1fr) minmax(73px,100px) minmax(0,1fr);gap:5px}.compare-row strong{font-size:11px}}
 </style>
 </head>
 <body><main>
@@ -33,7 +34,7 @@ const $=id=>document.getElementById(id);
 const meta={long:['多单持仓','#db795e'],short:['空单持仓','#66a2ca'],net:['净持仓','#9272b5'],volume:['成交量','#778ea1']};
 const ring=['#487ead','#73a4c8','#df8e6a','#b49ac9','#6fa496','#d6e2eb'];
 const archive=new Map();
-let active='RB2705',index=0,dates=[],kind='long',mode='size',opener;
+let active='RB2705',index=0,dates=[],kind='compare',mode='size',pieSide='long',opener;
 const columns=['日期','合约','席位','指标','手数','日增减'];
 const storage='position-view-extra-v1';
 const fmt=value=>value==null?'—':Number(value).toLocaleString('zh-CN');
@@ -121,7 +122,7 @@ function render(){
     '</strong><small>'+(t.moves[key]==null?'日增减未完整披露':'披露的日增减 '+sign(t.moves[key])+' 手')+'</small></div>').join('');
   $('brief').textContent=t.ratio==null?'该日未取得完整多空榜。未披露的手数保持空白。':
     (t.ratio<1?'空单榜手数更多。':t.ratio>1?'多单榜手数更多。':'多空榜手数相同。')+' 多空手数比 '+t.ratio.toFixed(2)+'（多单 ÷ 空单）。';
-  $('kind').innerHTML=Object.entries(meta).map(([key,[label]])=>'<button data-kind="'+key+'" aria-pressed="'+(kind===key)+'">'+label+'</button>').join('');
+  $('kind').innerHTML=[['compare',['多空对照']],...Object.entries(meta)].map(([key,[label]])=>'<button data-kind="'+key+'" aria-pressed="'+(kind===key)+'">'+label+'</button>').join('');
   $('bySize').setAttribute('aria-pressed',String(mode==='size'));$('byDelta').setAttribute('aria-pressed',String(mode==='delta'));
   showBars(day);showPie(day);showTrend();showDetails(day);
   const ref=$('provenance');
@@ -132,7 +133,31 @@ function render(){
     link.textContent='查看当天公开榜单';ref.append(link);
   }
 }
+function showComparison(day){
+  const maps=['short','long'].map(side=>new Map(day[side].map(row=>[row[0],row])));
+  const names=[...new Set([...maps[0].keys(),...maps[1].keys()])];
+  const field=mode==='delta'?2:1;
+  const pair=name=>maps.map(rows=>rows.get(name)?.[field]??null);
+  const magnitude=values=>Math.max(...values.map(v=>Math.abs(v??0)));
+  names.sort((a,b)=>magnitude(pair(b))-magnitude(pair(a)));
+  const ceiling=Math.max(1,...names.map(name=>magnitude(pair(name))));
+  $('barKey').textContent=mode==='delta'?'两边条长代表增减幅度，＋是增加，−是减少。':'两边用同一把尺。某一侧未上榜时留空，不代表持仓为零。';
+  const lane=(value,side)=>{
+    const label=value==null?'未上榜或未披露':(mode==='delta'?sign(value):fmt(value))+' 手';
+    const length=value==null?0:Math.abs(value)/ceiling*100;
+    return '<span class="compare-lane '+side+(value==null?' absent':'')+'"><span class="compare-number">'+label+'</span>'+
+      '<span class="compare-track"><i style="width:'+length+'%"'+(mode==='delta'&&value<0?' class="reduced"':'')+'></i></span></span>';
+  };
+  $('bars').innerHTML=names.length?'<div class="compare-heading"><span class="short">空单 ◀</span><span>席位</span><span class="long">▶ 多单</span></div>'+
+    names.map(name=>{
+      const [short,long]=pair(name);
+      return '<button class="compare-row" data-seat="'+esc(name)+'" aria-label="'+esc(name)+'，查看多空明细">'+
+        lane(short,'short')+'<strong>'+esc(name)+'</strong>'+lane(long,'long')+'</button>';
+    }).join(''):'<p class="gap">该日没有多空榜。</p>';
+}
 function showBars(day){
+  $('bars').classList.toggle('compare',kind==='compare');
+  if(kind==='compare'){showComparison(day);return}
   const rows=rowsFor(day,kind);
   const signed=mode==='delta'||kind==='net',field=mode==='delta'?2:1;
   const sorted=mode==='delta'?rows.slice().sort((a,b)=>Math.abs(b[2]??0)-Math.abs(a[2]??0)):rows;
@@ -148,28 +173,30 @@ function showBars(day){
     return '<button class="bar-row" data-seat="'+esc(name)+'"><span class="row-title"><b>'+esc(name)+'</b><span>'+(value==null?'未披露':(signed?sign(value):fmt(value))+' 手')+'</span></span><div class="track '+(signed?'is-signed':'')+'"><i style="width:'+w+'%;left:'+start+'%;background:'+fill+'"></i></div></button>';
   }).join(''):'<p class="gap">该日没有这张榜单。历史成交缺失时保持空白。</p>';
 }
-function pieParts(day,rows){
-  if(kind==='net'){
+function pieParts(day,rows,view){
+  if(view==='net'){
     const up=rows.filter(x=>x[1]>0),down=rows.filter(x=>x[1]<0);
     return [['净多席位',up.length,null],['净空席位',down.length,null],['多空持平',rows.length-up.length-down.length,null]];
   }
   const top=rows.slice(0,5).map(r=>[r[0],r[1],r[3]]);
   const other=rows.slice(5).reduce((n,r)=>n+r[1],0);
-  if(rows.length>5)top.push(['其他上榜席位',other,day.shares?.[kind]]);
+  if(rows.length>5)top.push(['其他上榜席位',other,day.shares?.[view]]);
   return top;
 }
 function showPie(day){
-  const rows=rowsFor(day,kind);
-  if(!rows.length){$('pie').innerHTML='<h3>榜单占比</h3><p class="gap">没有可用于计算的数据。</p>';return}
-  const parts=pieParts(day,rows);
+  const view=kind==='compare'?pieSide:kind;
+  const controls=kind==='compare'?'<div class="group pie-choice"><button data-pie="long" aria-pressed="'+(view==='long')+'">多单占比</button><button data-pie="short" aria-pressed="'+(view==='short')+'">空单占比</button></div>':'';
+  const rows=rowsFor(day,view);
+  if(!rows.length){$('pie').innerHTML='<h3>榜单占比</h3>'+controls+'<p class="gap">没有可用于计算的数据。</p>';return}
+  const parts=pieParts(day,rows,view);
   const sum=parts.reduce((n,r)=>n+r[1],0);
   let offset=0;
   const stops=parts.map((r,i)=>{
     const start=offset;offset+=sum?r[1]/sum*100:0;
     return ring[i]+' '+start+'% '+offset+'%';
   });
-  $('pie').innerHTML='<h3>'+(kind==='net'?'净多与净空席位分布':'前五席位占比')+'</h3><p class="subnote">'+(kind==='net'?'按席位家数计。':'以当日已披露的本榜手数为分母。')+'</p>'+
-    '<div class="donut" aria-hidden="true" style="background:'+(sum?'conic-gradient('+stops.join(',')+')':'#d6e2eb')+'"><div class="donut-center">'+(kind==='net'?'席位分布':'本榜占比')+'</div></div>'+
+  $('pie').innerHTML='<h3>'+(view==='net'?'净多与净空席位分布':'前五席位占比')+'</h3>'+controls+'<p class="subnote">'+(view==='net'?'按席位家数计。':'以当日已披露的本榜手数为分母。')+'</p>'+
+    '<div class="donut" aria-hidden="true" style="background:'+(sum?'conic-gradient('+stops.join(',')+')':'#d6e2eb')+'"><div class="donut-center">'+(view==='net'?'席位分布':'本榜占比')+'</div></div>'+
     '<div class="legend">'+parts.map(([label,value,shown],i)=>'<div><span><i class="dot" style="background:'+ring[i]+'"></i>'+esc(label)+'</span><strong>'+esc(shown??(sum?pct(value/sum):'—'))+'</strong></div>').join('')+'</div>';
 }
 function showTrend(){
@@ -231,6 +258,10 @@ $('date').onchange=()=>selectDay(dates.indexOf($('date').value));
 $('slider').oninput=()=>selectDay(Number($('slider').value));
 $('prev').onclick=()=>selectDay(index-1);$('next').onclick=()=>selectDay(index+1);
 $('kind').onclick=e=>{const k=e.target.closest('[data-kind]')?.dataset.kind;if(k){kind=k;render();$('kind').querySelector('[aria-pressed=true]')?.focus({preventScroll:true})}};
+$('pie').onclick=e=>{
+  const side=e.target.closest('[data-pie]')?.dataset.pie;
+  if(side){pieSide=side;showPie(current());$('pie').querySelector('[aria-pressed=true]')?.focus({preventScroll:true})}
+};
 $('bySize').onclick=()=>{mode='size';render()};$('byDelta').onclick=()=>{mode='delta';render()};
 $('historyMetric').onchange=$('historySpan').onchange=showTrend;
 $('chart').onclick=e=>{const d=e.target.dataset.day;if(d)selectDay(dates.indexOf(d))};
